@@ -1,0 +1,113 @@
+policies:
+  ncd_100_1:
+    file: data/policies/ncd_100_1.txt
+    note_field: prior_treatment
+    services: [gastric_bypass, duodenal_switch, adjustable_banding, sleeve_gastrectomy, gastric_balloon]
+  ncd_210_14:
+    file: data/policies/ncd_210_14.txt
+    note_field: visit
+    services: [ldct_screening]
+
+# query / key_phrase are DRAFTS: P4-T3 confirms each key_phrase is an exact substring of the policy text.
+# rules_backend patterns are DRAFTS: P5-T3 finalizes them from the policy wording (at most 5 per list).
+requirements:
+  - id: B1
+    policy_id: ncd_100_1
+    text: BMI is 35 or higher at the request date
+    check: rules
+    params: {min_bmi: 35.0}
+    query: body-mass index of 35 or greater
+    key_phrase: body-mass index
+  - id: B2
+    policy_id: ncd_100_1
+    text: At least one obesity-related comorbidity is documented
+    check: rules
+    params: {comorbidity_patterns: ["diabetes mellitus type 2", "hypertension", "sleep apnea"]}
+    query: at least one co-morbidity related to obesity
+    key_phrase: co-morbidity
+  - id: B3
+    policy_id: ncd_100_1
+    text: Previous unsuccessful medical treatment for obesity is documented
+    check: note
+    query: previously unsuccessful with medical treatment for obesity
+    key_phrase: unsuccessful
+    rules_backend:
+      positive: ['\b(supervised|medical|physician|dietitian|weight[- ]management|program)\b.*\b(unsuccessful|failed|regain\w*|did not (achieve|lose))']
+      negative: ['\b(no|never|not)\b.{0,40}\b(attempt\w*|tried|treatment|program)', '\bdeclin\w*', '\b(will|plan\w*|scheduled)\b.{0,40}\b(program|treatment)']
+  - id: B4
+    policy_id: ncd_100_1
+    text: "Requested procedure is covered: gastric bypass, duodenal switch and adjustable banding are MET; sleeve gastrectomy is NEEDS_REVIEW (contractor discretion); gastric balloon is NOT_MET"
+    check: rules
+    params:
+      service_status: {gastric_bypass: MET, duodenal_switch: MET, adjustable_banding: MET, sleeve_gastrectomy: NEEDS_REVIEW, gastric_balloon: NOT_MET}
+    query: covered bariatric surgery procedures gastric bypass duodenal switch banding sleeve
+    key_phrase: gastric bypass
+  - id: L1
+    policy_id: ncd_210_14
+    text: Age is 50 to 77 at the request date
+    check: rules
+    params: {min_age: 50, max_age: 77}
+    query: beneficiary age 50 to 77 years
+    key_phrase: 77 years
+  - id: L2
+    policy_id: ncd_210_14
+    text: No signs or symptoms of lung cancer
+    check: rules
+    query: asymptomatic, no signs or symptoms of lung cancer
+    key_phrase: asymptomatic
+  - id: L3
+    policy_id: ncd_210_14
+    text: Smoking history of at least 20 pack-years
+    check: rules
+    params: {min_pack_years: 20.0}
+    query: tobacco smoking history of at least 20 pack-years
+    key_phrase: pack-years
+  - id: L4
+    policy_id: ncd_210_14
+    text: Current smoker, or quit within the last 15 years
+    check: rules
+    params: {max_years_since_quit: 15}
+    query: current smoker or one who has quit smoking within the last 15 years
+    key_phrase: 15 years
+  - id: L5
+    policy_id: ncd_210_14
+    text: A written order for LDCT screening is present
+    check: rules
+    query: written order for lung cancer screening with LDCT
+    key_phrase: written order
+  - id: L6a
+    policy_id: ncd_210_14
+    text: Counseling visit confirmed eligibility
+    check: note
+    query: counseling and shared decision-making visit determination of eligibility
+    key_phrase: eligibility
+    rules_backend:
+      positive: ['\beligib\w*']
+      negative: ['\b(declin\w*|refus\w*|not)\b.{0,40}\beligib\w*', '\b(will|plan\w*|scheduled|next visit)\b.{0,60}\beligib\w*']
+  - id: L6b
+    policy_id: ncd_210_14
+    text: Shared decision-making used one or more decision aids
+    check: note
+    query: shared decision-making including the use of one or more decision aids
+    key_phrase: decision aid
+    rules_backend:
+      positive: ['\bdecision aid']
+      negative: ['\b(declin\w*|refus\w*|not)\b.{0,40}\bdecision aid', '\b(will|plan\w*|scheduled|next visit)\b.{0,60}\bdecision aid']
+  - id: L6c
+    policy_id: ncd_210_14
+    text: Counseling covered annual screening adherence, effect of comorbidities, and ability and willingness to undergo diagnosis and treatment
+    check: note
+    query: adherence to annual screening, impact of comorbidities, ability or willingness to undergo diagnosis and treatment
+    key_phrase: adherence
+    rules_backend:
+      positive: ['\badheren\w*', '\bannual\b']
+      negative: ['\b(declin\w*|refus\w*|not)\b.{0,40}\b(adheren\w*|annual)', '\b(will|plan\w*|scheduled|next visit)\b.{0,60}\b(adheren\w*|annual)']
+  - id: L6d
+    policy_id: ncd_210_14
+    text: Counseling covered staying abstinent (former smokers) or quitting (current smokers), with cessation options if appropriate
+    check: note
+    query: counseling on the importance of maintaining cigarette smoking abstinence or smoking cessation
+    key_phrase: abstinence
+    rules_backend:
+      positive: ['\b(cessation|abstinen\w*|quit\w*)']
+      negative: ['\b(declin\w*|refus\w*|not)\b.{0,40}\b(cessation|abstinen\w*|quit\w*)', '\b(will|plan\w*|scheduled|next visit)\b.{0,60}\b(cessation|abstinen\w*|quit\w*)']

@@ -1,0 +1,32 @@
+llm:
+  default_backend: rules          # LLM_BACKEND env overrides
+  ollama_url: http://localhost:11434
+  model: qwen2.5:3b
+  temperature: 0
+  seed: 42
+  num_ctx: 4096
+  timeout_s: 120
+  min_quote_chars: 10
+retrieval:
+  model: sentence-transformers/all-MiniLM-L6-v2
+  index_dir: data/index
+  collection: policies
+  top_k: 3
+  min_score: 0.30                 # calibrated in P4-T4; reason recorded in STATUS
+  chunk_max_chars: 800
+eval:
+  thresholds: {structured_accuracy: 1.0, citation_hit_rate: 0.90, schema_validity: 1.0}
+  goals: {note_accuracy: 0.85, false_met_rate: 0.05}   # reported, not gated
+  test_split_sha256: null         # set once in P2-T4, then frozen
+audit:
+  path: logs/audit.jsonl          # CLAIMCHECK_AUDIT_PATH env overrides
+seeds: {synthea: 42, augment: 7, mutate: 11, split: 13}
+synthea:
+  csv_dir: data/raw/synthea/csv
+  population: 1000
+  age_range: "50-85"
+paths:
+  cases_dir: data/cases
+  base_pool: data/raw/base_pool.jsonl
+  results_dir: results
+disclaimer: "Documentation pre-check on synthetic data. Not a coverage or clinical decision."
