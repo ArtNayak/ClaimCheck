@@ -21,6 +21,9 @@ Service = Literal[
 ]
 
 
+CASE_ID_PATTERN = r"^[a-z]+-[0-9a-f]{4,8}$"  # also what keeps a case_id from escaping cases_dir
+
+
 class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -171,7 +174,7 @@ class Notes(_Strict):
 
 
 class Packet(_Strict):
-    case_id: str | None = Field(None, pattern=r"^[a-z]+-[0-9a-f]{4,8}$")
+    case_id: str | None = Field(None, pattern=CASE_ID_PATTERN)
     policy_id: PolicyId
     request_date: date
     requested_service: Service
@@ -183,7 +186,7 @@ class Packet(_Strict):
 class Case(Packet):
     """On-disk format; only cases.py, scripts and eval see this."""
 
-    case_id: str = Field(pattern=r"^[a-z]+-[0-9a-f]{4,8}$")
+    case_id: str = Field(pattern=CASE_ID_PATTERN)
     labels: dict[str, Status]
     provenance: dict[str, Any]
 
@@ -224,7 +227,7 @@ class Report(_Strict):
 
 
 class CheckRequest(_Strict):
-    case_id: str | None = None
+    case_id: str | None = Field(None, pattern=CASE_ID_PATTERN)
     packet: Packet | None = None
 
     @model_validator(mode="after")

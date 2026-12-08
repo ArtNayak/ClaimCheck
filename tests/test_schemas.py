@@ -77,6 +77,12 @@ def test_check_request_needs_exactly_one(bariatric_packet):
         CheckRequest(case_id="ldct-0a1b", packet=bariatric_packet)
 
 
+@pytest.mark.parametrize("case_id", ["../etc/passwd", "ldct-../x", "LDCT-0a1b", "ldct-0a1b/x"])
+def test_check_request_rejects_unsafe_case_id(case_id):
+    with pytest.raises(ValidationError):
+        CheckRequest(case_id=case_id)
+
+
 @pytest.mark.parametrize("reason", ["", "   "])
 def test_override_blank_reason_rejected(reason):
     with pytest.raises(ValidationError):
