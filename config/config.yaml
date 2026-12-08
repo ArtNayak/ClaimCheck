@@ -23,7 +23,7 @@ audit:
 seeds: {synthea: 42, augment: 7, mutate: 11, split: 13}
 synthea:
   csv_dir: data/raw/synthea/csv
-  population: 1000
+  population: 3000                # raised from 1000 at the P1-T4 Day 0 gate (too few BMI >= 35)
   age_range: "50-85"
 paths:
   cases_dir: data/cases

@@ -1,0 +1,63 @@
+{
+  "n_patients": 4003,
+  "n_alive": 3000,
+  "n_50plus": 2990,
+  "bmi_coverage_50plus": 1.0,
+  "n_bmi_ge_35": 59,
+  "n_comorbid": 1600,
+  "n_bariatric_eligible": 35,
+  "n_smoking_status": 3000,
+  "smoking_coverage_50plus": 1.0,
+  "smoking_value_counts": {
+    "Never smoked tobacco (finding)": 44172,
+    "Ex-smoker (finding)": 26204,
+    "Smokes tobacco daily (finding)": 18
+  },
+  "smoking_status_counts": {
+    "never": 1996,
+    "former": 1004
+  },
+  "n_ldct_eligible": 792,
+  "condition_matches": {
+    "diabetes mellitus type 2": 483,
+    "hypertension": 1346,
+    "sleep apnea": 258
+  },
+  "headers": {
+    "patients": [
+      "Id",
+      "BIRTHDATE",
+      "DEATHDATE",
+      "GENDER"
+    ],
+    "conditions": [
+      "START",
+      "STOP",
+      "PATIENT",
+      "CODE",
+      "DESCRIPTION"
+    ],
+    "observations": [
+      "DATE",
+      "PATIENT",
+      "CODE",
+      "DESCRIPTION",
+      "VALUE",
+      "UNITS"
+    ],
+    "encounters": [
+      "START",
+      "PATIENT"
+    ]
+  },
+  "gate": {
+    "bmi_coverage_ok": true,
+    "bmi35_ok": true,
+    "comorbid_ok": true,
+    "passed": true
+  },
+  "decision": {
+    "bmi": "synthea",
+    "smoking": "synthea"
+  }
+}

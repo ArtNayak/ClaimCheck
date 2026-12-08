@@ -23,6 +23,7 @@ _SMOKING_MAP = (
     ("ex-smoker", "former"),
     ("every day", "current"),
     ("some day", "current"),
+    ("smokes", "current"),  # Synthea's "Smokes tobacco daily (finding)" (ADR-007 amendment)
     ("current", "current"),
     ("smoker", "current"),
 )
