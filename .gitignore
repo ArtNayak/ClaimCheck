@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+data/raw/
+data/index/
+logs/
+.env
+.remember/
+.claude/
+graphify-out/
+intake-service/target/
+CLAUDE.md
+docs/
+.graphify*
+.gitattributes
