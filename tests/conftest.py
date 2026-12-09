@@ -27,6 +27,15 @@ def reqs() -> Requirements:
     return load_requirements()
 
 
+@pytest.fixture(scope="session")
+def retriever(cfg, reqs, tmp_path_factory):
+    """Slow: loads the embedding model. Uses a tmp index so it never touches data/index."""
+    from app.retrieval import Retriever
+
+    rcfg = cfg.retrieval.model_copy(update={"index_dir": str(tmp_path_factory.mktemp("index"))})
+    return Retriever(rcfg, reqs)
+
+
 @pytest.fixture
 def bariatric_packet() -> Packet:
     return Packet(

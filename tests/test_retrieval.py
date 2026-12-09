@@ -81,15 +81,7 @@ def test_no_billing_codes_in_policy_body(pid: str) -> None:
     assert not re.search(r"\b\d{5}\b|\b[A-Z]\d{4}\b", body)
 
 
-# --- slow: need the embedding model ---
-@pytest.fixture(scope="session")
-def retriever(cfg, reqs, tmp_path_factory):
-    from app.retrieval import Retriever
-
-    rcfg = cfg.retrieval.model_copy(update={"index_dir": str(tmp_path_factory.mktemp("index"))})
-    return Retriever(rcfg, reqs)
-
-
+# --- slow: need the embedding model (the `retriever` fixture lives in conftest) ---
 def _req_ids(reqs):
     return [r.id for r in reqs.requirements]
 
