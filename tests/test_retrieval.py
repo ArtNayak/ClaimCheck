@@ -134,15 +134,18 @@ def test_policy_versions(retriever) -> None:
 
 
 @pytest.mark.slow
-def test_stale_manifest_triggers_rebuild(retriever, reqs) -> None:
+def test_stale_manifest_triggers_rebuild(retriever, reqs, tmp_path) -> None:
     import json
 
     from app.retrieval import Retriever
 
-    mpath = Path(retriever.cfg.index_dir) / "manifest.json"
+    # own index dir: a rebuild wipes the collection the shared fixture holds
+    cfg = retriever.cfg.model_copy(update={"index_dir": str(tmp_path)})
+    Retriever(cfg, reqs)
+    mpath = tmp_path / "manifest.json"
     mpath.write_text(json.dumps({"model": "stale"}), encoding="utf-8")
-    Retriever(retriever.cfg, reqs)
-    assert json.loads(mpath.read_text(encoding="utf-8"))["model"] == retriever.cfg.model
+    Retriever(cfg, reqs)
+    assert json.loads(mpath.read_text(encoding="utf-8"))["model"] == cfg.model
 
 
 @pytest.mark.slow
