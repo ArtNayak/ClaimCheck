@@ -137,3 +137,32 @@ def test_concurrent_writes_leave_whole_lines(tmp_path) -> None:
 def test_check_event_never_contains_note_content(field) -> None:
     blob = json.dumps(check_event(_state(), "stub", "v4", 1.0))
     assert "SECRET QUOTE" not in blob and field not in blob
+
+
+@pytest.mark.slow
+def test_full_api_flow_leaks_no_note_text(tmp_path, monkeypatch) -> None:
+    from fastapi.testclient import TestClient
+
+    from app.cases import load_packet
+    from app.main import app
+
+    path = tmp_path / "audit.jsonl"
+    monkeypatch.setenv("CLAIMCHECK_AUDIT_PATH", str(path))
+    with TestClient(app) as c:
+        cid = c.get("/cases", params={"policy_id": "ncd_210_14"}).json()[0]["case_id"]
+        packet = load_packet(c.app.state.cfg.paths.cases_dir, cid)
+        body = c.post("/check", json={"case_id": cid}).json()
+        rid = body["report"]["requirements"][0]["id"]
+        review = {
+            "thread_id": body["thread_id"],
+            "decision": "override",
+            "reviewer": "dr-test",
+            "overrides": [{"requirement_id": rid, "status": "MET", "reason": "mail a@b.org"}],
+        }
+        assert c.post("/review", json=review).status_code == 200
+    log = path.read_text(encoding="utf-8")
+    note = (packet.notes.visit or packet.notes.prior_treatment or "").strip()
+    assert note and note[:40] not in log and "a@b.org" not in log
+    for line in log.splitlines():
+        assert not ({"packet", "notes", "evidence", "facts", "patient"} & set(json.loads(line)))
+    assert [json.loads(ln)["event"] for ln in log.splitlines()] == ["check", "review"]
