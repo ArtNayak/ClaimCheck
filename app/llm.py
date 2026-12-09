@@ -169,7 +169,21 @@ def get_backend(name: str, cfg: LLMConfig) -> OllamaBackend | StubBackend | None
 
 
 def rules_check(packet: Packet, reqs: list[RequirementSpec], note_field: str) -> list[NoteOutcome]:
-    raise NotImplementedError  # P5-T3
+    """ADR-010: per sentence, a negative pattern wins over a positive one."""
+    sentences = re.split(_SENTENCES, getattr(packet.notes, note_field).strip())
+    out = []
+    for r in reqs:
+        spec = r.rules_backend
+        hit = lambda pats: next(  # noqa: E731
+            (s for s in sentences if any(re.search(p, s, re.I) for p in pats)), None
+        )
+        if s := hit(spec.negative):
+            out.append(NoteOutcome(r.id, "NOT_MET", "rules", s))
+        elif s := hit(spec.positive):
+            out.append(NoteOutcome(r.id, "MET", "rules", s))
+        else:
+            out.append(NoteOutcome(r.id, "MISSING", "rules", None))
+    return out
 
 
 def check_notes(

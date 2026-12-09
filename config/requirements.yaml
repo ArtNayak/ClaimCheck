@@ -9,7 +9,7 @@ policies:
     services: [ldct_screening]
 
 # query / key_phrase are DRAFTS: P4-T3 confirms each key_phrase is an exact substring of the policy text.
-# rules_backend patterns are DRAFTS: P5-T3 finalizes them from the policy wording (at most 5 per list).
+# rules_backend: policy keywords; negative/planned patterns use lookaheads so word order does not matter.
 requirements:
   - id: B1
     policy_id: ncd_100_1
@@ -32,8 +32,8 @@ requirements:
     query: beneficiary has been previously unsuccessful with medical treatment for obesity
     key_phrase: unsuccessful
     rules_backend:
-      positive: ['\b(supervised|medical|physician|dietitian|weight[- ]management|program)\b.*\b(unsuccessful|failed|regain\w*|did not (achieve|lose))']
-      negative: ['\b(no|never|not)\b.{0,40}\b(attempt\w*|tried|treatment|program)', '\bdeclin\w*', '\b(will|plan\w*|scheduled)\b.{0,40}\b(program|treatment)']
+      positive: ['\b(?:unsuccessful|failed|failure|regain\w*)\b', '\bdid not (?:lose|achieve|maintain)\b', '\bwithout\b.{0,20}\bweight loss\b']
+      negative: ['^(?=.*\b(?:treatment|program|therapy|diet|care|regimen)\b)(?=.*\b(?:no|never|declin\w*|refus\w*)\b)(?!.*\b(?:unsuccessful|failed|regain\w*)\b)', '\bnot\b.{0,30}\b(?:attempted|tried|started|begun)\b', '^(?=.*\b(?:program|treatment|therapy|referral))(?=.*\b(?:will|plans?|planned|scheduled|later|pending)\b)']
   - id: B4
     policy_id: ncd_100_1
     text: "Requested procedure is covered: gastric bypass, duodenal switch and adjustable banding are MET; sleeve gastrectomy is NEEDS_REVIEW (contractor discretion); gastric balloon is NOT_MET"
@@ -83,7 +83,7 @@ requirements:
     key_phrase: eligibility
     rules_backend:
       positive: ['\beligib\w*']
-      negative: ['\b(declin\w*|refus\w*|not)\b.{0,40}\beligib\w*', '\b(will|plan\w*|scheduled|next visit)\b.{0,60}\beligib\w*']
+      negative: ['^(?=.*\b(?:eligib))(?=.*\b(?:declin\w*|refus\w*|not|never|undetermined|unable)\b)', '^(?=.*\b(?:eligib))(?=.*\b(?:will|plans?|planned|scheduled|later|pending)\b)']
   - id: L6b
     policy_id: ncd_210_14
     text: Shared decision-making used one or more decision aids
@@ -91,8 +91,8 @@ requirements:
     query: shared decision-making including the use of one or more decision aids
     key_phrase: decision aid
     rules_backend:
-      positive: ['\bdecision aid']
-      negative: ['\b(declin\w*|refus\w*|not)\b.{0,40}\bdecision aid', '\b(will|plan\w*|scheduled|next visit)\b.{0,60}\bdecision aid']
+      positive: ['\bdecision[- ]aids?\b']
+      negative: ['^(?=.*\b(?:decision[- ]aid))(?=.*\b(?:declin\w*|refus\w*|not|never|undetermined|unable)\b)', '^(?=.*\b(?:decision[- ]aid))(?=.*\b(?:will|plans?|planned|scheduled|later|pending)\b)']
   - id: L6c
     policy_id: ncd_210_14
     text: Counseling covered annual screening adherence, effect of comorbidities, and ability and willingness to undergo diagnosis and treatment
@@ -100,8 +100,8 @@ requirements:
     query: adherence to annual screening, impact of comorbidities, ability or willingness to undergo diagnosis and treatment
     key_phrase: adherence
     rules_backend:
-      positive: ['\badheren\w*', '\bannual\b']
-      negative: ['\b(declin\w*|refus\w*|not)\b.{0,40}\b(adheren\w*|annual)', '\b(will|plan\w*|scheduled|next visit)\b.{0,60}\b(adheren\w*|annual)']
+      positive: ['\badheren\w*', '\bcomorbid\w*']
+      negative: ['^(?=.*\b(?:adheren|comorbid))(?=.*\b(?:declin\w*|refus\w*|not|never|undetermined|unable)\b)', '^(?=.*\b(?:adheren|comorbid))(?=.*\b(?:will|plans?|planned|scheduled|later|pending)\b)']
   - id: L6d
     policy_id: ncd_210_14
     text: Counseling covered staying abstinent (former smokers) or quitting (current smokers), with cessation options if appropriate
@@ -109,5 +109,5 @@ requirements:
     query: counseling on the importance of maintaining cigarette smoking abstinence or smoking cessation
     key_phrase: abstinence
     rules_backend:
-      positive: ['\b(cessation|abstinen\w*|quit\w*)']
-      negative: ['\b(declin\w*|refus\w*|not)\b.{0,40}\b(cessation|abstinen\w*|quit\w*)', '\b(will|plan\w*|scheduled|next visit)\b.{0,60}\b(cessation|abstinen\w*|quit\w*)']
+      positive: ['\b(?:cessation|abstinen\w*|quit\w*)', '\b(?:stop\w*|avoid\w*|refrain\w*)\b.{0,20}\bsmok']
+      negative: ['^(?=.*\b(?:cessation|abstinen\w*|quit\w*|smok\w*))(?=.*\b(?:declin\w*|refus\w*|not|never|undetermined|unable)\b)', '^(?=.*\b(?:cessation|abstinen\w*|quit\w*|smok\w*))(?=.*\b(?:will|plans?|planned|scheduled|later|pending)\b)']

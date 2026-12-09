@@ -204,3 +204,67 @@ def test_get_backend(cfg) -> None:
     assert isinstance(get_backend("ollama", cfg.llm), OllamaBackend)
     with pytest.raises(ValueError):
         get_backend("gpt", cfg.llm)
+
+
+# --- P5-T3: rules backend (hand-written sentences, not template text) ---
+from app.llm import rules_check  # noqa: E402
+from app.schemas import Notes, Packet  # noqa: E402
+
+
+def _rules(reqs, field, note, policy="ncd_210_14"):
+    rs = [r for r in reqs.requirements if r.policy_id == policy and r.check == "note"]
+    packet = Packet.model_construct(notes=Notes(**{field: note}))
+    return {o.requirement_id: o for o in rules_check(packet, rs, field)}
+
+
+@pytest.mark.parametrize(
+    ("rid", "sentence", "status"),
+    [
+        ("L6a", "We went over whether she qualifies; eligibility is confirmed.", "MET"),
+        ("L6a", "Patient refused to talk about eligibility today.", "NOT_MET"),
+        ("L6a", "Eligibility will be revisited when labs return.", "NOT_MET"),
+        ("L6b", "A decision aid helped us talk through harms and benefits.", "MET"),
+        ("L6b", "He would not look at the decision-aid handout.", "NOT_MET"),
+        ("L6b", "We plan to use a decision aid on the next visit.", "NOT_MET"),
+        ("L6c", "Adherence to yearly scans was stressed.", "MET"),
+        ("L6c", "Comorbidities were not covered.", "NOT_MET"),
+        ("L6d", "Gave her quitline numbers.", "MET"),
+        ("L6d", "Advised on abstinence from tobacco.", "MET"),
+        ("L6d", "Patient declined to talk about quitting.", "NOT_MET"),
+        ("L6d", "Cessation advice is scheduled for later.", "NOT_MET"),
+    ],
+)
+def test_ldct_rules_sentences(reqs, rid, sentence, status) -> None:
+    note = f"Vitals stable. {sentence} Follow-up in a year."
+    o = _rules(reqs, "visit", note)[rid]
+    assert (o.status, o.method, o.fallback) == (status, "rules", False)
+    assert o.evidence == sentence
+
+
+def test_ldct_missing_when_unmentioned(reqs) -> None:
+    out = _rules(reqs, "visit", "Vitals stable. Follow-up in a year.")
+    assert all(o.status == "MISSING" and o.evidence is None for o in out.values())
+    assert set(out) == {"L6a", "L6b", "L6c", "L6d"}
+
+
+def test_negation_wins_over_positive_in_same_note(reqs) -> None:
+    note = "Eligibility confirmed. Later, the patient refused to discuss eligibility."
+    assert _rules(reqs, "visit", note)["L6a"].status == "NOT_MET"
+
+
+@pytest.mark.parametrize(
+    ("sentence", "status"),
+    [
+        ("Two years of dietitian-led care ended in failure.", "MET"),
+        (
+            "Lost nothing on the clinic regimen and gained it all back, so it was unsuccessful.",
+            "MET",
+        ),
+        ("She has never done any structured weight care.", "NOT_MET"),
+        ("The clinic referral is planned for spring.", "NOT_MET"),
+        ("Patient likes walking.", "MISSING"),
+    ],
+)
+def test_b3_rules(reqs, sentence, status) -> None:
+    o = _rules(reqs, "prior_treatment", sentence, "ncd_100_1")["B3"]
+    assert o.status == status
