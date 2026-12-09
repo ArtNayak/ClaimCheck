@@ -12,7 +12,7 @@ from app.schemas import LLMConfig, Packet, RequirementSpec, Status
 
 log = logging.getLogger(__name__)
 
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v4"
 
 
 class NoteVerdict(BaseModel):
@@ -104,7 +104,10 @@ Status rules:
 - NOT_MET: the note says the item was declined, not done, or is only planned for later.
 - MISSING: the note does not mention the item. Use "quote": null.
 For MET and NOT_MET, "quote" must be copied character-for-character from the note (one sentence or phrase, at least 10 characters).
-Return exactly one result per listed requirement id and no other ids."""  # noqa: E501
+Return exactly one result per listed requirement id and no other ids.
+
+Example. Requirements: X1 dietary program completed; X2 flu vaccine given; X3 foot exam done; X4 earlier weight-loss attempt was unsuccessful. Note: "The dietary program was completed in March. The patient declined the flu vaccine. Her earlier weight-loss attempt was unsuccessful."
+{"results": [{"requirement_id": "X1", "status": "MET", "quote": "The dietary program was completed in March.", "confidence": 0.9}, {"requirement_id": "X2", "status": "NOT_MET", "quote": "The patient declined the flu vaccine.", "confidence": 0.9}, {"requirement_id": "X3", "status": "MISSING", "quote": null, "confidence": 0.9}, {"requirement_id": "X4", "status": "MET", "quote": "Her earlier weight-loss attempt was unsuccessful.", "confidence": 0.9}]}"""  # noqa: E501
 
 USER_TEMPLATE = """Requirements:
 {requirement_lines}
