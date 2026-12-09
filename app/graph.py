@@ -19,6 +19,7 @@ from app.schemas import (
     Report,
     RequirementResult,
     Requirements,
+    ReviewRequest,
     summarize,
 )
 
@@ -130,7 +131,14 @@ def build_graph(
         return {"report": report.model_dump()}
 
     def finalize(state: CheckState) -> dict[str, Any]:
-        return {}  # P6-T2
+        report = Report.model_validate(state["report"])
+        by_id = {o["requirement_id"]: o for o in state["review"]["overrides"]}
+        for r in report.requirements:
+            if o := by_id.get(r.id):
+                r.original_status, r.status = r.status, o["status"]
+                r.overridden, r.override_reason = True, o["reason"]
+        report.summary = summarize(report.requirements)
+        return {"final_report": report.model_dump(), "finalized": True}
 
     g = StateGraph(CheckState)
     steps = [
@@ -159,3 +167,22 @@ def start_check(graph, packet: Packet) -> tuple[str, dict]:
         {"thread_id": thread_id, "packet": packet.model_dump(mode="json")}, config
     )
     return thread_id, values
+
+
+def submit_review(graph, review: ReviewRequest) -> dict:
+    config = {"configurable": {"thread_id": review.thread_id}}
+    snap = graph.get_state(config)
+    if not snap.values:
+        raise ThreadNotFound(review.thread_id)
+    if not snap.next:
+        raise AlreadyReviewed(review.thread_id)
+    known = {r["id"] for r in snap.values["report"]["requirements"]}
+    ids = [o.requirement_id for o in review.overrides]
+    if review.decision == "approve" and ids:
+        raise InvalidOverride("approve cannot carry overrides")
+    if len(ids) != len(set(ids)):
+        raise InvalidOverride("duplicate requirement ids in overrides")
+    if unknown := set(ids) - known:
+        raise InvalidOverride(f"unknown requirement ids: {sorted(unknown)}")
+    graph.update_state(config, {"review": review.model_dump()})
+    return graph.invoke(None, config)

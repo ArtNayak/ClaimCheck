@@ -1,8 +1,15 @@
 import pytest
 
-from app.graph import build_graph, start_check
+from app.graph import (
+    AlreadyReviewed,
+    InvalidOverride,
+    ThreadNotFound,
+    build_graph,
+    start_check,
+    submit_review,
+)
 from app.llm import get_backend
-from app.schemas import Report
+from app.schemas import Override, Report, ReviewRequest
 
 pytestmark = pytest.mark.slow
 
@@ -64,3 +71,66 @@ def test_low_citation_score_sets_flag_but_not_status(retriever, packet, graph, m
     assert [r["status"] for r in after["report"]["requirements"]] == [
         r["status"] for r in before["report"]["requirements"]
     ]
+
+
+def _review(tid, decision="approve", overrides=()):
+    return ReviewRequest(
+        thread_id=tid, decision=decision, overrides=list(overrides), reviewer="dr-test"
+    )
+
+
+def _ov(rid, status="NOT_MET", reason="checked chart"):
+    return Override(requirement_id=rid, status=status, reason=reason)
+
+
+def test_approve_keeps_report_unchanged(graph, packet) -> None:
+    tid, values = start_check(graph, packet)
+    final = submit_review(graph, _review(tid))
+    assert final["finalized"] is True
+    assert final["final_report"] == values["report"]
+    assert graph.get_state({"configurable": {"thread_id": tid}}).next == ()
+
+
+def test_override_changes_status_keeps_original_and_recomputes_summary(graph, packet) -> None:
+    tid, values = start_check(graph, packet)
+    first = values["report"]["requirements"][0]
+    new = "NOT_MET" if first["status"] != "NOT_MET" else "MET"
+    final = submit_review(graph, _review(tid, "override", [_ov(first["id"], new)]))["final_report"]
+    got = final["requirements"][0]
+    assert (got["status"], got["original_status"], got["overridden"]) == (
+        new,
+        first["status"],
+        True,
+    )
+    assert got["override_reason"] == "checked chart"
+    assert all(not r["overridden"] for r in final["requirements"][1:])
+    assert sum(final["summary"].values()) == len(final["requirements"])
+    assert final["summary"][new] == sum(r["status"] == new for r in final["requirements"])
+    assert final["summary"] != values["report"]["summary"]
+
+
+def test_second_review_is_rejected(graph, packet) -> None:
+    tid, _ = start_check(graph, packet)
+    submit_review(graph, _review(tid))
+    with pytest.raises(AlreadyReviewed):
+        submit_review(graph, _review(tid))
+
+
+def test_unknown_thread(graph) -> None:
+    with pytest.raises(ThreadNotFound):
+        submit_review(graph, _review("t-000000000000"))
+
+
+def test_invalid_overrides_are_rejected_and_thread_stays_open(graph, packet) -> None:
+    tid, values = start_check(graph, packet)
+    rid = values["report"]["requirements"][0]["id"]
+    bad = [
+        _review(tid, "override", [_ov("ZZ")]),
+        _review(tid, "override", [_ov(rid), _ov(rid, "MET")]),
+        _review(tid, "approve", [_ov(rid)]),
+    ]
+    for r in bad:
+        with pytest.raises(InvalidOverride):
+            submit_review(graph, r)
+    assert graph.get_state({"configurable": {"thread_id": tid}}).next == ("finalize",)
+    assert submit_review(graph, _review(tid))["finalized"] is True
