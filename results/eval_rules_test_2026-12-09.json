@@ -1,0 +1,214 @@
+{
+  "run": {
+    "date": "2026-12-09",
+    "backend": "rules",
+    "model": null,
+    "prompt_version": null,
+    "split": "test",
+    "split_sha256": "0656ef235b91e9d2bc32a785f586d5b1246b1226b330ed7c23302eb9dea7d5a1",
+    "git_sha": "962c4ea",
+    "n_cases": 60,
+    "min_score": 0.25
+  },
+  "metrics": {
+    "structured_accuracy": 1.0,
+    "note_accuracy": 0.94,
+    "false_met_rate": 0.0,
+    "false_flag_rate": 0.02694610778443114,
+    "fallback_rate": 0.0,
+    "n_structured": 240,
+    "n_note": 150,
+    "schema_validity": 1.0
+  },
+  "ablation": null,
+  "per_requirement": {
+    "B1": {
+      "MET": {
+        "MET": 24
+      },
+      "NOT_MET": {
+        "NOT_MET": 3
+      },
+      "MISSING": {
+        "MISSING": 3
+      }
+    },
+    "B2": {
+      "MISSING": {
+        "MISSING": 7
+      },
+      "MET": {
+        "MET": 23
+      }
+    },
+    "B3": {
+      "MET": {
+        "MET": 22
+      },
+      "MISSING": {
+        "MISSING": 4
+      },
+      "NOT_MET": {
+        "NOT_MET": 4
+      }
+    },
+    "B4": {
+      "MET": {
+        "MET": 23
+      },
+      "NEEDS_REVIEW": {
+        "NEEDS_REVIEW": 4
+      },
+      "NOT_MET": {
+        "NOT_MET": 3
+      }
+    },
+    "L1": {
+      "MET": {
+        "MET": 25
+      },
+      "NOT_MET": {
+        "NOT_MET": 5
+      }
+    },
+    "L2": {
+      "MET": {
+        "MET": 26
+      },
+      "NOT_MET": {
+        "NOT_MET": 4
+      }
+    },
+    "L3": {
+      "MET": {
+        "MET": 25
+      },
+      "NOT_MET": {
+        "NOT_MET": 3
+      },
+      "MISSING": {
+        "MISSING": 2
+      }
+    },
+    "L4": {
+      "MET": {
+        "MET": 28
+      },
+      "NOT_MET": {
+        "NOT_MET": 2
+      }
+    },
+    "L5": {
+      "MET": {
+        "MET": 26
+      },
+      "MISSING": {
+        "MISSING": 4
+      }
+    },
+    "L6a": {
+      "MET": {
+        "MET": 28
+      },
+      "MISSING": {
+        "MISSING": 2
+      }
+    },
+    "L6b": {
+      "NOT_MET": {
+        "NOT_MET": 1
+      },
+      "MET": {
+        "MET": 28
+      },
+      "MISSING": {
+        "MISSING": 1
+      }
+    },
+    "L6c": {
+      "MET": {
+        "NOT_MET": 9,
+        "MET": 19
+      },
+      "MISSING": {
+        "MISSING": 2
+      }
+    },
+    "L6d": {
+      "MET": {
+        "MET": 28
+      },
+      "NOT_MET": {
+        "NOT_MET": 1
+      },
+      "MISSING": {
+        "MISSING": 1
+      }
+    }
+  },
+  "citation": {
+    "hit_rate": 1.0,
+    "per_requirement": {
+      "B1": {
+        "hit": true,
+        "top1_score": 0.376
+      },
+      "B2": {
+        "hit": true,
+        "top1_score": 0.593
+      },
+      "B3": {
+        "hit": true,
+        "top1_score": 0.609
+      },
+      "B4": {
+        "hit": true,
+        "top1_score": 0.66
+      },
+      "L1": {
+        "hit": true,
+        "top1_score": 0.552
+      },
+      "L2": {
+        "hit": true,
+        "top1_score": 0.457
+      },
+      "L3": {
+        "hit": true,
+        "top1_score": 0.684
+      },
+      "L4": {
+        "hit": true,
+        "top1_score": 0.592
+      },
+      "L5": {
+        "hit": true,
+        "top1_score": 0.833
+      },
+      "L6a": {
+        "hit": true,
+        "top1_score": 0.487
+      },
+      "L6b": {
+        "hit": true,
+        "top1_score": 0.262
+      },
+      "L6c": {
+        "hit": true,
+        "top1_score": 0.543
+      },
+      "L6d": {
+        "hit": true,
+        "top1_score": 0.558
+      }
+    }
+  },
+  "latency": {
+    "p50_ms": 78.2,
+    "p95_ms": 126.9
+  },
+  "gate": {
+    "passed": true,
+    "failures": []
+  }
+}
