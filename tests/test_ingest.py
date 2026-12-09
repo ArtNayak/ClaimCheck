@@ -234,3 +234,43 @@ def test_only_conditions_active_on_request_date(csv_dir):
 )
 def test_map_smoking(value, expected):
     assert map_smoking(value) == expected
+
+
+def _derived(n=120):
+    from datetime import date
+
+    return pd.DataFrame(
+        {
+            "patient_id": [f"p{i}" for i in range(n)],
+            "request_date": [date(2026, 1, 15)] * n,
+            "age": [50 + i % 28 for i in range(n)],
+            "sex": ["F", "M"] * (n // 2),
+            "bmi": [36.0 if i < 10 else 28.0 for i in range(n)],
+            "smoking_status": ["never"] * n,
+            "conditions": [["Essential hypertension (disorder)"]] * n,
+        }
+    )
+
+
+def test_base_pool_compliant_seeded_and_augmented(cfg, reqs):
+    import random
+
+    from app.schemas import Case
+    from scripts.augment import POOL_SIZE, build_base_pool
+
+    cases, report = build_base_pool(_derived(), reqs, cfg, random.Random(7))
+    again, _ = build_base_pool(_derived(), reqs, cfg, random.Random(7))
+    assert cases == again
+    for policy in ("ncd_100_1", "ncd_210_14"):
+        assert sum(c["policy_id"] == policy for c in cases) == POOL_SIZE
+    assert report["ncd_100_1"] == {"eligible": 10, "bmi_augmented": POOL_SIZE - 10}
+    for c in cases:
+        assert set(Case.model_validate(c).labels.values()) == {"MET"}
+        assert c["provenance"]["mutations"] == []
+        if c["policy_id"] == "ncd_100_1":
+            assert c["notes"]["prior_treatment"] and c["facts"]["bmi"] >= 35.0
+        else:
+            assert c["facts"]["smoking_status_source"] == "augmented"
+            assert (c["facts"]["years_since_quit"] is None) == (
+                c["facts"]["smoking_status"] == "current"
+            )
