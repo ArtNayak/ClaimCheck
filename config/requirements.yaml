@@ -29,7 +29,7 @@ requirements:
     policy_id: ncd_100_1
     text: Previous unsuccessful medical treatment for obesity is documented
     check: note
-    query: previously unsuccessful with medical treatment for obesity
+    query: beneficiary has been previously unsuccessful with medical treatment for obesity
     key_phrase: unsuccessful
     rules_backend:
       positive: ['\b(supervised|medical|physician|dietitian|weight[- ]management|program)\b.*\b(unsuccessful|failed|regain\w*|did not (achieve|lose))']
@@ -73,8 +73,8 @@ requirements:
     policy_id: ncd_210_14
     text: A written order for LDCT screening is present
     check: rules
-    query: written order for lung cancer screening with LDCT
-    key_phrase: written order
+    query: beneficiary eligibility criteria - age, asymptomatic, smoking history, receive an order for lung cancer screening with LDCT
+    key_phrase: order for lung cancer screening
   - id: L6a
     policy_id: ncd_210_14
     text: Counseling visit confirmed eligibility

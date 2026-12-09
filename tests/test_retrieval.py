@@ -79,3 +79,67 @@ def test_no_billing_codes_in_policy_body(pid: str) -> None:
     text = (POLICY_DIR / f"{pid}.txt").read_text(encoding="utf-8")
     body = "\n".join(ln for ln in text.splitlines() if not ln.startswith("# "))
     assert not re.search(r"\b\d{5}\b|\b[A-Z]\d{4}\b", body)
+
+
+# --- slow: need the embedding model ---
+@pytest.fixture(scope="session")
+def retriever(cfg, reqs, tmp_path_factory):
+    from app.retrieval import Retriever
+
+    rcfg = cfg.retrieval.model_copy(update={"index_dir": str(tmp_path_factory.mktemp("index"))})
+    return Retriever(rcfg, reqs)
+
+
+def _req_ids(reqs):
+    return [r.id for r in reqs.requirements]
+
+
+@pytest.mark.slow
+def test_key_phrases_in_policy_text(reqs) -> None:
+    for r in reqs.requirements:
+        text = Path(reqs.policies[r.policy_id].file).read_text(encoding="utf-8")
+        assert r.key_phrase.casefold() in text.casefold(), r.id
+
+
+@pytest.mark.slow
+def test_key_phrase_in_top3_for_all_requirements(retriever, reqs) -> None:
+    missed = [
+        r.id
+        for r in reqs.requirements
+        if not any(
+            r.key_phrase.casefold() in p.text.casefold()
+            for p in retriever.search(r.policy_id, r.query)
+        )
+    ]
+    assert not missed, missed
+
+
+@pytest.mark.slow
+def test_cite_returns_citation_above_threshold(retriever, reqs) -> None:
+    cit, flag, top = retriever.cite(reqs.requirements[0])
+    assert (cit is None) == flag
+    assert len(top) == retriever.cfg.top_k
+
+
+@pytest.mark.slow
+def test_nonsense_query_is_flagged(retriever, reqs) -> None:
+    req = reqs.requirements[0].model_copy(update={"query": "pediatric dental cleaning"})
+    cit, flag, top = retriever.cite(req)
+    assert cit is None and flag is True and top[0].score < retriever.cfg.min_score
+
+
+@pytest.mark.slow
+def test_policy_versions(retriever) -> None:
+    assert retriever.policy_versions == {"ncd_100_1": "5", "ncd_210_14": "2"}
+
+
+@pytest.mark.slow
+def test_stale_manifest_triggers_rebuild(retriever, reqs) -> None:
+    import json
+
+    from app.retrieval import Retriever
+
+    mpath = Path(retriever.cfg.index_dir) / "manifest.json"
+    mpath.write_text(json.dumps({"model": "stale"}), encoding="utf-8")
+    Retriever(retriever.cfg, reqs)
+    assert json.loads(mpath.read_text(encoding="utf-8"))["model"] == retriever.cfg.model
