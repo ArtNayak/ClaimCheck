@@ -128,6 +128,7 @@ def test_invalid_overrides_are_rejected_and_thread_stays_open(graph, packet) -> 
         _review(tid, "override", [_ov("ZZ")]),
         _review(tid, "override", [_ov(rid), _ov(rid, "MET")]),
         _review(tid, "approve", [_ov(rid)]),
+        _review(tid, "override", []),
     ]
     for r in bad:
         with pytest.raises(InvalidOverride):

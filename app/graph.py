@@ -180,6 +180,8 @@ def submit_review(graph, review: ReviewRequest) -> dict:
     ids = [o.requirement_id for o in review.overrides]
     if review.decision == "approve" and ids:
         raise InvalidOverride("approve cannot carry overrides")
+    if review.decision == "override" and not ids:
+        raise InvalidOverride("override needs at least one override")
     if len(ids) != len(set(ids)):
         raise InvalidOverride("duplicate requirement ids in overrides")
     if unknown := set(ids) - known:
