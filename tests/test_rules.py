@@ -69,6 +69,38 @@ def test_b2_cells(reqs):
     assert check_b2(packet(), prm) == ("MISSING", "No listed comorbidity among 0 conditions")
 
 
+def test_b2_empty_list_is_missing(reqs, bariatric_packet):
+    p = bariatric_packet.model_copy(
+        update={"facts": bariatric_packet.facts.model_copy(update={"conditions": []})}
+    )
+    assert check_b2(p, params(reqs, "B2")) == (
+        "MISSING",
+        "No listed comorbidity among 0 conditions",
+    )
+    (res,) = [r for r in evaluate_rules(p, reqs.for_policy("ncd_100_1")) if r.id == "B2"]
+    assert res.status == "MISSING"
+
+
+def test_b2_conditions_without_match_is_missing_not_not_met(reqs):
+    conds = ["Anemia (disorder)", "Acute bronchitis (disorder)", "Fracture of rib"]
+    p = packet(facts={"conditions": conds})
+    assert check_b2(p, params(reqs, "B2")) == (
+        "MISSING",
+        "No listed comorbidity among 3 conditions",
+    )
+    (res,) = [r for r in evaluate_rules(p, reqs.for_policy("ncd_100_1")) if r.id == "B2"]
+    assert res.status == "MISSING"
+
+
+def test_b2_matches_by_config_list(reqs):
+    p = packet(facts={"conditions": ["Anemia (disorder)", "Hyperlipidemia"]})
+    assert check_b2(p, params(reqs, "B2"))[0] == "MISSING"
+    assert check_b2(p, {"comorbidity_patterns": ["HYPERLIPIDEMIA"]}) == (
+        "MET",
+        "Comorbidity: Hyperlipidemia",
+    )
+
+
 def test_b2_case_insensitive_first_match_and_never_not_met(reqs):
     prm = params(reqs, "B2")
     p = packet(facts={"conditions": ["SLEEP APNEA (disorder)", "Essential Hypertension"]})
