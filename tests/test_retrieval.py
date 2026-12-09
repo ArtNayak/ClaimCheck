@@ -143,3 +143,13 @@ def test_stale_manifest_triggers_rebuild(retriever, reqs) -> None:
     mpath.write_text(json.dumps({"model": "stale"}), encoding="utf-8")
     Retriever(retriever.cfg, reqs)
     assert json.loads(mpath.read_text(encoding="utf-8"))["model"] == retriever.cfg.model
+
+
+@pytest.mark.slow
+def test_min_score_separates_real_from_nonsense(retriever, reqs) -> None:
+    bad = ["pediatric dental cleaning", "knee replacement rehab", "cataract surgery recovery"]
+    for r in reqs.requirements:
+        assert retriever.cite(r)[1] is False, r.id
+    for q in bad:
+        for pid in reqs.policies:
+            assert retriever.search(pid, q)[0].score < retriever.cfg.min_score, q
