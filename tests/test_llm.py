@@ -105,3 +105,102 @@ def test_normalize() -> None:
     assert normalize("  “Hi”,  there’s  Ｆull. ") == "hi\", there's full"
     assert normalize("  A   b.\n") == "a b"
     assert normalize("‘x’") == "x"
+
+
+# --- P5-T2: backends and check_notes ---
+import httpx  # noqa: E402
+
+from app.llm import (  # noqa: E402
+    OllamaBackend,
+    StubBackend,
+    check_notes,
+    get_backend,
+)
+
+
+class _Boom:
+    def complete(self, *a, **k) -> str:
+        raise AssertionError("backend must not be called")
+
+
+@pytest.fixture
+def note_reqs(reqs):
+    return [r for r in reqs.requirements if r.policy_id == "ncd_100_1" and r.check == "note"]
+
+
+def _packet(bariatric_packet, text):
+    return bariatric_packet.model_copy(
+        update={"notes": bariatric_packet.notes.model_copy(update={"prior_treatment": text})}
+    )
+
+
+@pytest.mark.parametrize("text", [None, "", "   \n"])
+def test_blank_note_no_call(bariatric_packet, note_reqs, cfg, text) -> None:
+    out = check_notes(
+        _packet(bariatric_packet, text), note_reqs, "prior_treatment", "stub", _Boom(), cfg.llm
+    )
+    assert [(o.requirement_id, o.status, o.method, o.evidence) for o in out] == [
+        ("B3", "MISSING", "rules", "No prior_treatment note in packet")
+    ]
+
+
+def test_stub_default_passes_validation(bariatric_packet, note_reqs, cfg) -> None:
+    p = _packet(bariatric_packet, "Supervised diet failed. Weight regained after.")
+    out = check_notes(p, note_reqs, "prior_treatment", "stub", StubBackend(), cfg.llm)
+    o = out[0]
+    assert (o.status, o.method, o.fallback, o.evidence) == (
+        "MET",
+        "llm",
+        False,
+        "Supervised diet failed.",
+    )
+
+
+def test_backend_error_falls_back(bariatric_packet, note_reqs, cfg) -> None:
+    class Down:
+        def complete(self, *a, **k) -> str:
+            raise httpx.ConnectError("refused")
+
+    p = _packet(bariatric_packet, "Supervised diet failed.")
+    o = check_notes(p, note_reqs, "prior_treatment", "ollama", Down(), cfg.llm)[0]
+    assert (o.status, o.fallback, o.reason, o.method) == (
+        "NEEDS_REVIEW",
+        True,
+        "backend_error",
+        "llm",
+    )
+
+
+def test_injected_stub_response_is_validated(bariatric_packet, note_reqs, cfg) -> None:
+    p = _packet(bariatric_packet, "Supervised diet failed.")
+    o = check_notes(p, note_reqs, "prior_treatment", "stub", StubBackend("nope"), cfg.llm)[0]
+    assert o.reason == "invalid_json"
+
+
+def test_ollama_backend_request(monkeypatch, cfg) -> None:
+    seen = {}
+
+    class Resp:
+        def raise_for_status(self) -> None: ...
+        def json(self) -> dict:
+            return {"message": {"content": "{}"}}
+
+    def post(url, json, timeout):
+        seen.update(url=url, body=json, timeout=timeout)
+        return Resp()
+
+    monkeypatch.setattr(httpx, "post", post)
+    assert OllamaBackend(cfg.llm).complete("sys", "usr", "n", ["B3"]) == "{}"
+    b = seen["body"]
+    assert seen["url"] == cfg.llm.ollama_url + "/api/chat" and seen["timeout"] == cfg.llm.timeout_s
+    assert b["stream"] is False and b["format"] == "json" and b["model"] == cfg.llm.model
+    assert b["options"] == {"temperature": 0, "seed": 42, "num_ctx": 4096}
+    assert [m["role"] for m in b["messages"]] == ["system", "user"]
+
+
+def test_get_backend(cfg) -> None:
+    assert get_backend("rules", cfg.llm) is None
+    assert isinstance(get_backend("stub", cfg.llm), StubBackend)
+    assert isinstance(get_backend("ollama", cfg.llm), OllamaBackend)
+    with pytest.raises(ValueError):
+        get_backend("gpt", cfg.llm)
