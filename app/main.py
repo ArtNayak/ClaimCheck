@@ -1,10 +1,12 @@
 """FastAPI app (MODULES M8, ADR-013). Sync endpoints: the LLM call is blocking httpx."""
 
+import hmac
 import logging
+import os
 import time
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
@@ -44,6 +46,7 @@ async def lifespan(app: FastAPI):
     name = cfg.llm.default_backend
     app.state.cfg, app.state.reqs, app.state.backend_name = cfg, reqs, name
     app.state.retriever = retriever
+    app.state.owners = {}  # thread_id -> principal (in memory, like the checkpointer)
     app.state.graph = build_graph(reqs, cfg, name, get_backend(name, cfg.llm), retriever)
     yield
 
@@ -57,11 +60,9 @@ def _error(status: int, code: str, message: str) -> JSONResponse:
 
 @app.exception_handler(StarletteHTTPException)  # also covers FastAPI's own 404/405
 async def _http_error(_: Request, exc: StarletteHTTPException) -> JSONResponse:
-    detail = (
-        exc.detail
-        if isinstance(exc.detail, dict)
-        else {"code": "http_error", "message": exc.detail}
-    )
+    codes = {404: "not_found", 405: "method_not_allowed"}
+    default = {"code": codes.get(exc.status_code, "http_error"), "message": exc.detail}
+    detail = exc.detail if isinstance(exc.detail, dict) else default
     return _error(exc.status_code, detail["code"], detail["message"])
 
 
@@ -76,6 +77,15 @@ async def _validation_error(_: Request, exc: RequestValidationError) -> JSONResp
 
 def _fail(status: int, code: str, message: str) -> HTTPException:
     return HTTPException(status, {"code": code, "message": message})
+
+
+def principal(x_api_key: str | None = Header(None)) -> str:
+    """ADR-023: map the API key to its principal; fail closed when none are configured."""
+    for pair in os.environ.get("CLAIMCHECK_API_KEYS", "").split(","):
+        name, _, key = pair.partition(":")
+        if key and x_api_key and hmac.compare_digest(key, x_api_key):
+            return name
+    raise _fail(401, "unauthorized", "missing or invalid X-API-Key")
 
 
 @app.get("/health")
@@ -97,7 +107,7 @@ def cases(request: Request, policy_id: str | None = None) -> list[CaseSummary]:
 
 
 @app.post("/check")
-def check(body: CheckRequest, request: Request) -> CheckResponse:
+def check(body: CheckRequest, request: Request, who: str = Depends(principal)) -> CheckResponse:
     st = request.app.state
     if body.case_id is not None:
         try:
@@ -121,12 +131,18 @@ def check(body: CheckRequest, request: Request) -> CheckResponse:
     audit.write_event(
         audit.check_event(values, st.backend_name, PROMPT_VERSION, round(latency * 1000, 1))
     )
+    st.owners[thread_id] = who
     log.info("check thread=%s case=%s", thread_id, report.case_id)
     return CheckResponse(thread_id=thread_id, state="awaiting_review", report=report)
 
 
 @app.post("/review")
-def review(body: ReviewRequest, request: Request) -> ReviewResponse:
+def review(body: ReviewRequest, request: Request, who: str = Depends(principal)) -> ReviewResponse:
+    if body.reviewer != who:
+        raise _fail(403, "reviewer_mismatch", "reviewer must equal the authenticated principal")
+    owner = request.app.state.owners.get(body.thread_id)
+    if owner is not None and owner != who:
+        raise _fail(403, "forbidden", "thread belongs to another principal")
     try:
         values = submit_review(request.app.state.graph, body)
     except ThreadNotFound:

@@ -6,6 +6,7 @@ from fastapi.testclient import TestClient
 from app.main import app
 
 pytestmark = pytest.mark.slow
+KEY, OTHER = "k-test", "k-other"
 
 
 @pytest.fixture(scope="module")
@@ -17,7 +18,8 @@ def audit_path(tmp_path_factory):
 def client(audit_path):
     mp = pytest.MonkeyPatch()
     mp.setenv("CLAIMCHECK_AUDIT_PATH", str(audit_path))
-    with TestClient(app) as c:
+    mp.setenv("CLAIMCHECK_API_KEYS", f"dr-test:{KEY},dr-other:{OTHER}")
+    with TestClient(app, headers={"X-API-Key": KEY}) as c:
         yield c
     mp.undo()
 
@@ -72,7 +74,7 @@ def test_error_codes(client, bariatric_packet) -> None:
     assert _code(client.post("/check", json={"packet": extra}), 422) == "validation_error"
     assert _code(client.post("/check", json={"packet": mismatch}), 422) == "policy_service_mismatch"
     assert _code(client.post("/check", json={"case_id": "bar-9999"}), 404) == "case_not_found"
-    review = {"thread_id": "t-nope", "decision": "approve", "reviewer": "dr"}
+    review = {"thread_id": "t-nope", "decision": "approve", "reviewer": "dr-test"}
     assert _code(client.post("/review", json=review), 404) == "thread_not_found"
 
 
@@ -104,3 +106,35 @@ def test_metrics_after_check(client) -> None:
 def test_audit_log_has_check_and_review_lines(client, audit_path) -> None:
     events = [json.loads(ln)["event"] for ln in audit_path.read_text(encoding="utf-8").splitlines()]
     assert "check" in events and "review" in events
+
+
+def test_unknown_route_and_method_codes(client) -> None:
+    assert _code(client.get("/nope"), 404) == "not_found"
+    assert _code(client.put("/health"), 405) == "method_not_allowed"
+
+
+def test_auth_required_on_check_and_review(client) -> None:
+    anon = {"X-API-Key": ""}
+    bad = {"X-API-Key": "wrong"}
+    body = {"case_id": _case(client)}
+    assert _code(client.post("/check", json=body, headers=anon), 401) == "unauthorized"
+    assert _code(client.post("/check", json=body, headers=bad), 401) == "unauthorized"
+    review = {"thread_id": "t-x", "decision": "approve", "reviewer": "dr-test"}
+    assert _code(client.post("/review", json=review, headers=bad), 401) == "unauthorized"
+    assert client.get("/health", headers=anon).status_code == 200
+
+
+def test_reviewer_must_match_principal_and_thread_owner(client) -> None:
+    tid = _check(client).json()["thread_id"]
+    spoof = {"thread_id": tid, "decision": "approve", "reviewer": "dr-other"}
+    assert _code(client.post("/review", json=spoof), 403) == "reviewer_mismatch"
+    other = {"X-API-Key": OTHER}
+    mine = {"thread_id": tid, "decision": "approve", "reviewer": "dr-other"}
+    assert _code(client.post("/review", json=mine, headers=other), 403) == "forbidden"
+    ok = {"thread_id": tid, "decision": "approve", "reviewer": "dr-test"}
+    assert client.post("/review", json=ok).status_code == 200
+
+
+def test_no_keys_configured_fails_closed(client, monkeypatch) -> None:
+    monkeypatch.delenv("CLAIMCHECK_API_KEYS")
+    assert _code(client.post("/check", json={"case_id": _case(client)}), 401) == "unauthorized"

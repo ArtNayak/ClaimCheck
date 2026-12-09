@@ -148,7 +148,8 @@ def test_full_api_flow_leaks_no_note_text(tmp_path, monkeypatch) -> None:
 
     path = tmp_path / "audit.jsonl"
     monkeypatch.setenv("CLAIMCHECK_AUDIT_PATH", str(path))
-    with TestClient(app) as c:
+    monkeypatch.setenv("CLAIMCHECK_API_KEYS", "dr-test:k")
+    with TestClient(app, headers={"X-API-Key": "k"}) as c:
         cid = c.get("/cases", params={"policy_id": "ncd_210_14"}).json()[0]["case_id"]
         packet = load_packet(c.app.state.cfg.paths.cases_dir, cid)
         body = c.post("/check", json={"case_id": cid}).json()
