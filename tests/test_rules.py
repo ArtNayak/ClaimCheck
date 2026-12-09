@@ -227,3 +227,19 @@ def test_rules_read_params_not_constants(reqs):
         check_b1(packet(facts={"bmi": 36.0, "bmi_source": "synthea"}), {"min_bmi": 40.0})[0]
         == "NOT_MET"
     )
+
+
+# --- label consistency (P3-T3) -------------------------------------------------------------
+
+from app.cases import list_cases, load_case_with_labels, load_packet  # noqa: E402
+
+
+def test_rules_agree_with_labels_on_all_cases(cfg, reqs):
+    cases_dir = cfg.paths.cases_dir
+    summaries = list_cases(cases_dir)
+    assert len(summaries) == 80
+    for s in summaries:
+        labels = load_case_with_labels(cases_dir, s.case_id).labels
+        got = evaluate_rules(load_packet(cases_dir, s.case_id), reqs.for_policy(s.policy_id))
+        assert got, s.case_id
+        assert {r.id: r.status for r in got} == {r.id: labels[r.id] for r in got}, s.case_id
