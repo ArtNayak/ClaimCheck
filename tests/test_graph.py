@@ -134,3 +134,19 @@ def test_invalid_overrides_are_rejected_and_thread_stays_open(graph, packet) -> 
             submit_review(graph, r)
     assert graph.get_state({"configurable": {"thread_id": tid}}).next == ("finalize",)
     assert submit_review(graph, _review(tid))["finalized"] is True
+
+
+def test_backend_failure_falls_back_instead_of_crashing(cfg, reqs, retriever, packet) -> None:
+    class Boom:
+        def complete(self, *a):
+            raise RuntimeError("down")
+
+    g = build_graph(reqs, cfg, "ollama", Boom(), retriever)
+    _, values = start_check(g, packet)
+    note_ids = {r.id for r in reqs.for_policy(packet.policy_id) if r.check == "note"}
+    got = {r["id"]: r for r in values["report"]["requirements"]}
+    assert all(
+        got[i]["status"] == "NEEDS_REVIEW" and got[i]["fallback_reason"] == "backend_error"
+        for i in note_ids
+    )
+    assert all(r["fallback"] is False for i, r in got.items() if i not in note_ids)
