@@ -1,0 +1,81 @@
+import re
+from pathlib import Path
+
+import pytest
+
+from app.retrieval import Chunk, chunk_policy, read_policy
+
+POLICY_DIR = Path("data/policies")
+POLICIES = ["ncd_100_1", "ncd_210_14"]
+HEADER_KEYS = {"source_url", "title", "version", "effective_date", "retrieved", "note"}
+
+
+def _write(tmp_path: Path, body: str) -> Path:
+    p = tmp_path / "p.txt"
+    p.write_text("# title: T\n# version: 1\n\n" + body, encoding="utf-8")
+    return p
+
+
+@pytest.mark.parametrize("pid", POLICIES)
+def test_header_has_all_fields(pid: str) -> None:
+    header, _ = read_policy(POLICY_DIR / f"{pid}.txt")
+    assert set(header) == HEADER_KEYS
+    assert header["version"].isdigit()
+
+
+@pytest.mark.parametrize("pid", POLICIES)
+def test_sections_non_empty(pid: str) -> None:
+    _, sections = read_policy(POLICY_DIR / f"{pid}.txt")
+    assert sections
+    assert all(label and body.strip() for label, body in sections)
+
+
+def test_read_policy_splits_header_and_sections(tmp_path: Path) -> None:
+    p = _write(tmp_path, "## A. One\nfirst\n\n## B. Two\nsecond\n")
+    header, sections = read_policy(p)
+    assert header == {"title": "T", "version": "1"}
+    assert sections == [("A. One", "first"), ("B. Two", "second")]
+
+
+def test_paragraphs_merge_up_to_max_chars(tmp_path: Path) -> None:
+    p = _write(tmp_path, "## S\n" + "\n\n".join(["a" * 30, "b" * 30, "c" * 30]))
+    chunks = chunk_policy("pol", p, 70)
+    assert [c.text for c in chunks] == ["a" * 30 + "\n\n" + "b" * 30, "c" * 30]
+    assert [c.chunk_id for c in chunks] == ["pol:00:00", "pol:00:01"]
+    assert all(c.section == "S" and c.source == "p.txt" and c.policy_id == "pol" for c in chunks)
+
+
+def test_long_paragraph_splits_at_sentences(tmp_path: Path) -> None:
+    p = _write(tmp_path, "## S\nOne is here. Two is here. Three is here.")
+    chunks = chunk_policy("pol", p, 25)
+    assert [c.text for c in chunks] == ["One is here.", "Two is here.", "Three is here."]
+
+
+def test_unsplittable_sentence_kept_whole(tmp_path: Path) -> None:
+    p = _write(tmp_path, "## S\n" + "x" * 100)
+    assert [len(c.text) for c in chunk_policy("pol", p, 30)] == [100]
+
+
+def test_section_index_in_chunk_id(tmp_path: Path) -> None:
+    p = _write(tmp_path, "## A\none\n\n## B\ntwo")
+    assert [c.chunk_id for c in chunk_policy("pol", p, 800)] == ["pol:00:00", "pol:01:00"]
+
+
+@pytest.mark.parametrize("pid", POLICIES)
+def test_real_policy_chunks(pid: str, cfg) -> None:
+    path = POLICY_DIR / f"{pid}.txt"
+    chunks = chunk_policy(pid, path, cfg.retrieval.chunk_max_chars)
+    assert chunks and all(isinstance(c, Chunk) for c in chunks)
+    ids = [c.chunk_id for c in chunks]
+    assert len(set(ids)) == len(ids)
+    assert ids == [c.chunk_id for c in chunk_policy(pid, path, cfg.retrieval.chunk_max_chars)]
+    over = [c for c in chunks if len(c.text) > cfg.retrieval.chunk_max_chars]
+    # only a single sentence may exceed the limit
+    assert all(len(re.split(r"(?<=[.!?])\s+", c.text)) == 1 for c in over)
+
+
+@pytest.mark.parametrize("pid", POLICIES)
+def test_no_billing_codes_in_policy_body(pid: str) -> None:
+    text = (POLICY_DIR / f"{pid}.txt").read_text(encoding="utf-8")
+    body = "\n".join(ln for ln in text.splitlines() if not ln.startswith("# "))
+    assert not re.search(r"\b\d{5}\b|\b[A-Z]\d{4}\b", body)
