@@ -73,3 +73,31 @@ def ldct_packet() -> Packet:
             )
         ),
     )
+
+
+@pytest.fixture(scope="session")
+def derived():
+    """Synthetic stand-in for derive_patients output: 10 natural bariatric bases, rest need BMI."""
+    import pandas as pd
+
+    n = 120
+    return pd.DataFrame(
+        {
+            "patient_id": [f"p{i}" for i in range(n)],
+            "request_date": [date(2026, 1, 15)] * n,
+            "age": [50 + i % 28 for i in range(n)],
+            "sex": ["F", "M"] * (n // 2),
+            "bmi": [36.0 if i < 10 else 28.0 for i in range(n)],
+            "smoking_status": ["never"] * n,
+            "conditions": [["Essential hypertension (disorder)", "Anemia (disorder)"]] * n,
+        }
+    )
+
+
+@pytest.fixture(scope="session")
+def base_pool(cfg, reqs, derived):
+    import random
+
+    from scripts.augment import build_base_pool
+
+    return build_base_pool(derived, reqs, cfg, random.Random(7))[0]

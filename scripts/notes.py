@@ -144,7 +144,7 @@ NotePlan = dict[str, dict]
 LDCT_ELEMENTS = ("L6a", "L6b", "L6c", "L6d")
 
 
-def _key(element: str, smoking_status: str | None) -> str:
+def template_key(element: str, smoking_status: str | None) -> str:
     return (
         f"L6d_{'current' if smoking_status == 'current' else 'former'}"
         if element == "L6d"
@@ -168,7 +168,7 @@ def _sentence(element: str, plan: NotePlan, smoking_status: str | None) -> str |
     step = plan[element]
     if step["mode"] == "absent":
         return None
-    pool = TEMPLATES[_key(element, smoking_status)][step["mode"]]
+    pool = TEMPLATES[template_key(element, smoking_status)][step["mode"]]
     return pool[step["variant"] % len(pool)]
 
 
