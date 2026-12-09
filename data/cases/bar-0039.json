@@ -1,0 +1,64 @@
+{
+  "case_id": "bar-0039",
+  "facts": {
+    "bmi": 40.1,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Risk activity involvement (finding)",
+      "Educated to high school level (finding)",
+      "Body mass index 40+ - severely obese (finding)",
+      "Hyperlipidemia (disorder)",
+      "Limited social contact (finding)",
+      "Ischemic heart disease (disorder)",
+      "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "Loss of teeth (disorder)",
+      "Victim of intimate partner abuse (finding)",
+      "Essential hypertension (disorder)",
+      "Dependent drug abuse (disorder)",
+      "Part-time employment (finding)",
+      "Medication review due (situation)",
+      "Injury of neck (disorder)",
+      "Whiplash injury to neck (disorder)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MET",
+    "B3": "MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "Took part in a supervised dietitian program for most of a year, but the weight loss failed to last. The patient had no further questions and left in stable condition.",
+    "visit": null
+  },
+  "patient": {
+    "age": 62,
+    "sex": "M"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 2
+      },
+      "filler": [
+        5
+      ]
+    },
+    "synthea_patient_id": "7fd15d35-45f8-c383-6e43-ad07d8d9f39f"
+  },
+  "request_date": "2026-10-01",
+  "requested_service": "duodenal_switch"
+}

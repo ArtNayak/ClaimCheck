@@ -235,3 +235,14 @@ def _keys(obj):
     elif isinstance(obj, list):
         for v in obj:
             yield from _keys(v)
+
+
+def test_dev_split_covers_note_requirements(cfg, base_pool):
+    cases, split = generate(base_pool, cfg)
+    by_id = {c["case_id"]: c for c in cases}
+    names = {n for i in split["dev"] for n in by_id[i]["provenance"]["mutations"]}
+    assert {"prior_treatment_missing", "prior_treatment_not_met"} <= names
+    for e in ("L6a", "L6b", "L6c", "L6d"):
+        assert any(n.startswith(e) for n in names), e
+    pids = {i: by_id[i]["provenance"]["synthea_patient_id"] for i in by_id}
+    assert not {pids[i] for i in split["dev"]} & {pids[i] for i in split["test"]}

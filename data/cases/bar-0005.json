@@ -1,0 +1,65 @@
+{
+  "case_id": "bar-0005",
+  "facts": {
+    "bmi": 51.3,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Atopic dermatitis (disorder)",
+      "Only received primary school education (finding)",
+      "Lack of access to transportation (finding)",
+      "Asthma (disorder)",
+      "Body mass index 40+ - severely obese (finding)",
+      "Transport problem (finding)",
+      "Past pregnancy history of miscarriage (situation)",
+      "Chronic sinusitis (disorder)",
+      "Essential hypertension (disorder)",
+      "Has a criminal record (finding)",
+      "Ischemic heart disease (disorder)",
+      "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "Full-time employment (finding)",
+      "Victim of intimate partner abuse (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MET",
+    "B3": "MET",
+    "B4": "NOT_MET"
+  },
+  "notes": {
+    "prior_treatment": "A medically supervised diet and exercise program was finished and the patient regained the lost weight. Vitals were reviewed and recorded by the nursing staff at the start of the visit.",
+    "visit": null
+  },
+  "patient": {
+    "age": 65,
+    "sex": "F"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "balloon"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 3
+      },
+      "filler": [
+        0
+      ]
+    },
+    "synthea_patient_id": "37503fb0-fda3-afc6-f32f-e127dbd53d52"
+  },
+  "request_date": "2026-10-05",
+  "requested_service": "gastric_balloon"
+}

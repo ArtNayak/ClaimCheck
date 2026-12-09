@@ -1,0 +1,65 @@
+{
+  "case_id": "bar-0015",
+  "facts": {
+    "bmi": 37.3,
+    "bmi_source": "augmented",
+    "conditions": [
+      "Risk activity involvement (finding)",
+      "Received higher education (finding)",
+      "Transport problem (finding)",
+      "Lack of access to transportation (finding)",
+      "Sleep disorder (disorder)",
+      "Obstructive sleep apnea syndrome (disorder)",
+      "Body mass index 30+ - obesity (finding)",
+      "Hyperlipidemia (disorder)",
+      "Prediabetes (finding)",
+      "Anemia (disorder)",
+      "Chronic pain (finding)",
+      "Chronic low back pain (finding)",
+      "Fibromyalgia (disorder)",
+      "Medication review due (situation)",
+      "Full-time employment (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MET",
+    "B3": "MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "Medical weight-loss treatment under physician supervision was unsuccessful and the weight was regained. Vitals were reviewed and recorded by the nursing staff at the start of the visit.",
+    "visit": null
+  },
+  "patient": {
+    "age": 61,
+    "sex": "M"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment",
+      "facts.bmi"
+    ],
+    "mutations": [],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 1
+      },
+      "filler": [
+        0
+      ]
+    },
+    "synthea_patient_id": "b8bcbd7a-0c04-e4ad-3a7f-481b45fe0487"
+  },
+  "request_date": "2026-11-28",
+  "requested_service": "adjustable_banding"
+}

@@ -1,0 +1,71 @@
+{
+  "case_id": "ldct-0037",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [],
+    "ldct_order_present": true,
+    "lung_symptoms": false,
+    "pack_years": 34.4,
+    "smoking_status": "former",
+    "smoking_status_source": "augmented",
+    "years_since_quit": 4.0
+  },
+  "labels": {
+    "L1": "MET",
+    "L2": "MET",
+    "L3": "MET",
+    "L4": "MET",
+    "L5": "MET",
+    "L6a": "MET",
+    "L6b": "MET",
+    "L6c": "MET",
+    "L6d": "MET"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": "Vitals were reviewed and recorded by the nursing staff at the start of the visit. Screening eligibility was checked and documented with the patient during this visit. The patient and clinician used a decision aid to weigh the benefits and harms of screening. We covered annual screening adherence, the influence of comorbidities, and whether the patient is able and willing to undergo workup and treatment. Reinforced the importance of remaining abstinent from cigarette smoking at this visit. The medication list was reconciled with the patient during the encounter."
+  },
+  "patient": {
+    "age": 72,
+    "sex": "F"
+  },
+  "policy_id": "ncd_210_14",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.visit",
+      "facts.pack_years",
+      "facts.years_since_quit",
+      "facts.lung_symptoms",
+      "facts.ldct_order_present",
+      "facts.smoking_status"
+    ],
+    "mutations": [],
+    "note_plan": {
+      "L6a": {
+        "mode": "done",
+        "variant": 4
+      },
+      "L6b": {
+        "mode": "done",
+        "variant": 3
+      },
+      "L6c": {
+        "mode": "done",
+        "variant": 3
+      },
+      "L6d": {
+        "mode": "done",
+        "variant": 2
+      },
+      "filler": [
+        0,
+        1
+      ]
+    },
+    "synthea_patient_id": "ea516128-56e4-3203-1fd6-853d4e7c483c"
+  },
+  "request_date": "2026-11-25",
+  "requested_service": "ldct_screening"
+}

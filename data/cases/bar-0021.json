@@ -1,0 +1,70 @@
+{
+  "case_id": "bar-0021",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [
+      "Educated to high school level (finding)",
+      "Essential hypertension (disorder)",
+      "Chronic kidney disease stage 2 (disorder)",
+      "Disorder of kidney due to diabetes mellitus (disorder)",
+      "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+      "Body mass index 30+ - obesity (finding)",
+      "Metabolic syndrome X (disorder)",
+      "Prediabetes (finding)",
+      "Chronic kidney disease stage 3 (disorder)",
+      "Proteinuria due to type 2 diabetes mellitus (disorder)",
+      "Chronic pain (finding)",
+      "Chronic neck pain (finding)",
+      "Loss of teeth (disorder)",
+      "Victim of intimate partner abuse (finding)",
+      "Has a criminal record (finding)",
+      "Medication review due (situation)",
+      "Full-time employment (finding)",
+      "Stress (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MISSING",
+    "B2": "MET",
+    "B3": "MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "Completed a six-month physician-supervised weight management program without lasting weight loss. The medication list was reconciled with the patient during the encounter.",
+    "visit": null
+  },
+  "patient": {
+    "age": 59,
+    "sex": "M"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment",
+      "facts.bmi"
+    ],
+    "mutations": [
+      "bmi_missing"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 0
+      },
+      "filler": [
+        1
+      ]
+    },
+    "synthea_patient_id": "d276e5ca-6d64-d1f8-42fe-f241113054b6"
+  },
+  "request_date": "2026-12-01",
+  "requested_service": "gastric_bypass"
+}

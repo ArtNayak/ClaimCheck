@@ -1,0 +1,68 @@
+{
+  "case_id": "bar-0025",
+  "facts": {
+    "bmi": 35.1,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Received higher education (finding)",
+      "Body mass index 30+ - obesity (finding)",
+      "Past pregnancy history of miscarriage (situation)",
+      "History of tubal ligation (situation)",
+      "Essential hypertension (disorder)",
+      "Metabolic syndrome X (disorder)",
+      "Prediabetes (finding)",
+      "Anemia (disorder)",
+      "Osteoporosis (disorder)",
+      "Chronic pain (finding)",
+      "Chronic low back pain (finding)",
+      "Leukemia  disease (disorder)",
+      "History of allotransplantation of bone marrow (situation)",
+      "Has a criminal record (finding)",
+      "Medication review due (situation)",
+      "Part-time employment (finding)",
+      "Stress (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MET",
+    "B3": "NOT_MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "A supervised weight management program will be started after this evaluation is complete. The medication list was reconciled with the patient during the encounter.",
+    "visit": null
+  },
+  "patient": {
+    "age": 76,
+    "sex": "F"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "prior_treatment_not_met"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "planned",
+        "variant": 0
+      },
+      "filler": [
+        1
+      ]
+    },
+    "synthea_patient_id": "46a76168-b81c-778c-5769-b45e6108d5ad"
+  },
+  "request_date": "2026-12-05",
+  "requested_service": "gastric_bypass"
+}

@@ -1,0 +1,74 @@
+{
+  "case_id": "ldct-0022",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [],
+    "ldct_order_present": true,
+    "lung_symptoms": true,
+    "pack_years": 46.0,
+    "smoking_status": "former",
+    "smoking_status_source": "augmented",
+    "years_since_quit": 4.0
+  },
+  "labels": {
+    "L1": "NOT_MET",
+    "L2": "NOT_MET",
+    "L3": "MET",
+    "L4": "MET",
+    "L5": "MET",
+    "L6a": "MET",
+    "L6b": "MET",
+    "L6c": "MET",
+    "L6d": "MET"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": "The patient arrived on time and was accompanied by a family member. Screening eligibility was checked and documented with the patient during this visit. Walked through a decision aid with the patient as part of the shared decision-making visit. Reviewed with the patient the need for annual screening adherence, the impact of comorbidities, and willingness to proceed with treatment if needed. Reviewed the importance of maintaining abstinence from smoking to protect lung health. The medication list was reconciled with the patient during the encounter."
+  },
+  "patient": {
+    "age": 78,
+    "sex": "M"
+  },
+  "policy_id": "ncd_210_14",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.visit",
+      "facts.pack_years",
+      "facts.years_since_quit",
+      "facts.lung_symptoms",
+      "facts.ldct_order_present",
+      "facts.smoking_status"
+    ],
+    "mutations": [
+      "symptoms",
+      "age_78"
+    ],
+    "note_plan": {
+      "L6a": {
+        "mode": "done",
+        "variant": 4
+      },
+      "L6b": {
+        "mode": "done",
+        "variant": 5
+      },
+      "L6c": {
+        "mode": "done",
+        "variant": 2
+      },
+      "L6d": {
+        "mode": "done",
+        "variant": 5
+      },
+      "filler": [
+        3,
+        1
+      ]
+    },
+    "synthea_patient_id": "2c167999-289d-95fa-5c27-7d8b8d35348c"
+  },
+  "request_date": "2026-01-13",
+  "requested_service": "ldct_screening"
+}

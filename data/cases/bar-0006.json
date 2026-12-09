@@ -1,0 +1,78 @@
+{
+  "case_id": "bar-0006",
+  "facts": {
+    "bmi": 41.4,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Recurrent urinary tract infection (disorder)",
+      "Housing unsatisfactory (finding)",
+      "Only received primary school education (finding)",
+      "Body mass index 40+ - severely obese (finding)",
+      "Essential hypertension (disorder)",
+      "Refugee (person)",
+      "Loss of teeth (disorder)",
+      "Diabetes mellitus type 2 (disorder)",
+      "Chronic kidney disease stage 1 (disorder)",
+      "Disorder of kidney due to diabetes mellitus (disorder)",
+      "Hyperglycemia (disorder)",
+      "Hypertriglyceridemia (disorder)",
+      "Metabolic syndrome X (disorder)",
+      "Neuropathy due to type 2 diabetes mellitus (disorder)",
+      "Chronic pain (finding)",
+      "Chronic low back pain (finding)",
+      "Chronic neck pain (finding)",
+      "Has a criminal record (finding)",
+      "Ischemic heart disease (disorder)",
+      "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "Chronic sinusitis (disorder)",
+      "Victim of intimate partner abuse (finding)",
+      "Chronic kidney disease stage 2 (disorder)",
+      "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+      "Social isolation (finding)",
+      "Full-time employment (finding)",
+      "Osteoporosis (disorder)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MET",
+    "B3": "MISSING",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": null
+  },
+  "patient": {
+    "age": 80,
+    "sex": "F"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "prior_treatment_missing"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "absent",
+        "variant": 4
+      },
+      "filler": [
+        3
+      ]
+    },
+    "synthea_patient_id": "be4c35ad-0b99-1cd9-fc0e-526521e6788a"
+  },
+  "request_date": "2026-09-13",
+  "requested_service": "duodenal_switch"
+}

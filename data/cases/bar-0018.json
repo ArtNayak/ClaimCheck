@@ -1,0 +1,69 @@
+{
+  "case_id": "bar-0018",
+  "facts": {
+    "bmi": 42.6,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Educated to high school level (finding)",
+      "Body mass index 40+ - severely obese (finding)",
+      "Chronic sinusitis (disorder)",
+      "Sleep disorder (disorder)",
+      "Body mass index 30+ - obesity (finding)",
+      "Past pregnancy history of miscarriage (situation)",
+      "Osteoarthritis of knee (disorder)",
+      "Disorder of kidney due to diabetes mellitus (disorder)",
+      "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+      "Chronic pain (finding)",
+      "Chronic low back pain (finding)",
+      "Chronic neck pain (finding)",
+      "Proteinuria due to type 2 diabetes mellitus (disorder)",
+      "Victim of intimate partner abuse (finding)",
+      "History of renal transplant (situation)",
+      "Medication review due (situation)",
+      "Stress (finding)",
+      "Unemployed (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MISSING",
+    "B3": "MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "Took part in a supervised dietitian program for most of a year, but the weight loss failed to last. The medication list was reconciled with the patient during the encounter.",
+    "visit": null
+  },
+  "patient": {
+    "age": 63,
+    "sex": "F"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "comorbidity_missing"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 2
+      },
+      "filler": [
+        1
+      ]
+    },
+    "synthea_patient_id": "6482017e-b4c2-28c7-9ec3-fa8464bf49f2"
+  },
+  "request_date": "2026-02-06",
+  "requested_service": "adjustable_banding"
+}

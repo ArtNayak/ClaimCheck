@@ -1,0 +1,65 @@
+{
+  "case_id": "bar-0023",
+  "facts": {
+    "bmi": 36.8,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Risk activity involvement (finding)",
+      "Educated to high school level (finding)",
+      "Body mass index 30+ - obesity (finding)",
+      "Past pregnancy history of miscarriage (situation)",
+      "Chronic sinusitis (disorder)",
+      "Has a criminal record (finding)",
+      "Prediabetes (finding)",
+      "Hyperlipidemia (disorder)",
+      "Alzheimer's disease (disorder)",
+      "Ischemic heart disease (disorder)",
+      "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "Essential hypertension (disorder)",
+      "Metabolic syndrome X (disorder)",
+      "Part-time employment (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MET",
+    "B3": "NOT_MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "The patient has never tried a supervised weight management program. The patient arrived on time and was accompanied by a family member.",
+    "visit": null
+  },
+  "patient": {
+    "age": 83,
+    "sex": "F"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "prior_treatment_not_met"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "negation",
+        "variant": 1
+      },
+      "filler": [
+        3
+      ]
+    },
+    "synthea_patient_id": "5aa83446-168a-582b-3024-8289015d4f76"
+  },
+  "request_date": "2026-12-03",
+  "requested_service": "gastric_bypass"
+}

@@ -1,0 +1,69 @@
+{
+  "case_id": "bar-0010",
+  "facts": {
+    "bmi": 38.2,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Educated to high school level (finding)",
+      "Body mass index 40+ - severely obese (finding)",
+      "Body mass index 30+ - obesity (finding)",
+      "Metabolic syndrome X (disorder)",
+      "Diabetes mellitus type 2 (disorder)",
+      "Anemia (disorder)",
+      "Hyperglycemia (disorder)",
+      "Hypertriglyceridemia (disorder)",
+      "Essential hypertension (disorder)",
+      "Nonproliferative diabetic retinopathy due to type II diabetes mellitus",
+      "Ischemic heart disease (disorder)",
+      "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "Loss of teeth (disorder)",
+      "Hyperlipidemia (disorder)",
+      "Has a criminal record (finding)",
+      "Chronic sinusitis (disorder)",
+      "Medication review due (situation)",
+      "Part-time employment (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MET",
+    "B3": "MET",
+    "B4": "NEEDS_REVIEW"
+  },
+  "notes": {
+    "prior_treatment": "Medical weight-loss treatment under physician supervision was unsuccessful and the weight was regained. Vitals were reviewed and recorded by the nursing staff at the start of the visit.",
+    "visit": null
+  },
+  "patient": {
+    "age": 63,
+    "sex": "F"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "sleeve"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 1
+      },
+      "filler": [
+        0
+      ]
+    },
+    "synthea_patient_id": "778a0e01-8830-8681-397b-7cb55b700c71"
+  },
+  "request_date": "2026-09-01",
+  "requested_service": "sleeve_gastrectomy"
+}

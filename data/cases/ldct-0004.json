@@ -1,0 +1,74 @@
+{
+  "case_id": "ldct-0004",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [],
+    "ldct_order_present": true,
+    "lung_symptoms": false,
+    "pack_years": 17.2,
+    "smoking_status": "former",
+    "smoking_status_source": "augmented",
+    "years_since_quit": 9.0
+  },
+  "labels": {
+    "L1": "NOT_MET",
+    "L2": "MET",
+    "L3": "NOT_MET",
+    "L4": "MET",
+    "L5": "MET",
+    "L6a": "MET",
+    "L6b": "MET",
+    "L6c": "MET",
+    "L6d": "MET"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": "Recent outside records were reviewed and filed in the chart for reference. Determined the patient is eligible for annual lung cancer screening after reviewing the history. Walked through a decision aid with the patient as part of the shared decision-making visit. We covered annual screening adherence, the influence of comorbidities, and whether the patient is able and willing to undergo workup and treatment. Counseled on the importance of staying abstinent from smoking. Allergies were confirmed and the problem list was updated by the clinician."
+  },
+  "patient": {
+    "age": 49,
+    "sex": "F"
+  },
+  "policy_id": "ncd_210_14",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.visit",
+      "facts.pack_years",
+      "facts.years_since_quit",
+      "facts.lung_symptoms",
+      "facts.ldct_order_present",
+      "facts.smoking_status"
+    ],
+    "mutations": [
+      "age_49",
+      "pack_years_low"
+    ],
+    "note_plan": {
+      "L6a": {
+        "mode": "done",
+        "variant": 2
+      },
+      "L6b": {
+        "mode": "done",
+        "variant": 5
+      },
+      "L6c": {
+        "mode": "done",
+        "variant": 3
+      },
+      "L6d": {
+        "mode": "done",
+        "variant": 0
+      },
+      "filler": [
+        4,
+        2
+      ]
+    },
+    "synthea_patient_id": "ec5abb4e-0d3b-b845-c7d9-430706876b5c"
+  },
+  "request_date": "2026-12-03",
+  "requested_service": "ldct_screening"
+}

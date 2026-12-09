@@ -1,0 +1,59 @@
+{
+  "case_id": "bar-0038",
+  "facts": {
+    "bmi": 41.2,
+    "bmi_source": "augmented",
+    "conditions": [
+      "Risk activity involvement (finding)",
+      "Received higher education (finding)",
+      "Body mass index 30+ - obesity (finding)",
+      "Hyperlipidemia (disorder)",
+      "Full-time employment (finding)",
+      "Medication review due (situation)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MISSING",
+    "B3": "NOT_MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "The patient has never tried a supervised weight management program. The patient arrived on time and was accompanied by a family member.",
+    "visit": null
+  },
+  "patient": {
+    "age": 59,
+    "sex": "F"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment",
+      "facts.bmi"
+    ],
+    "mutations": [
+      "prior_treatment_not_met",
+      "comorbidity_missing"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "negation",
+        "variant": 1
+      },
+      "filler": [
+        3
+      ]
+    },
+    "synthea_patient_id": "7e5ef194-7a64-dec9-07c3-43dab97ef9da"
+  },
+  "request_date": "2026-01-15",
+  "requested_service": "duodenal_switch"
+}

@@ -1,0 +1,73 @@
+{
+  "case_id": "ldct-0012",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [],
+    "ldct_order_present": true,
+    "lung_symptoms": false,
+    "pack_years": 41.5,
+    "smoking_status": "former",
+    "smoking_status_source": "augmented",
+    "years_since_quit": 12.0
+  },
+  "labels": {
+    "L1": "MET",
+    "L2": "MET",
+    "L3": "MET",
+    "L4": "MET",
+    "L5": "MET",
+    "L6a": "NOT_MET",
+    "L6b": "MET",
+    "L6c": "MET",
+    "L6d": "MET"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": "Allergies were confirmed and the problem list was updated by the clinician. A review of screening eligibility is scheduled for a later appointment. The patient and clinician used a decision aid to weigh the benefits and harms of screening. Discussed the importance of annual screening adherence, how existing comorbidities affect screening, and the patient's willingness to undergo diagnosis and treatment. Counseled on the importance of staying abstinent from smoking. The medication list was reconciled with the patient during the encounter."
+  },
+  "patient": {
+    "age": 57,
+    "sex": "M"
+  },
+  "policy_id": "ncd_210_14",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.visit",
+      "facts.pack_years",
+      "facts.years_since_quit",
+      "facts.lung_symptoms",
+      "facts.ldct_order_present",
+      "facts.smoking_status"
+    ],
+    "mutations": [
+      "L6a_declined"
+    ],
+    "note_plan": {
+      "L6a": {
+        "mode": "planned",
+        "variant": 1
+      },
+      "L6b": {
+        "mode": "done",
+        "variant": 3
+      },
+      "L6c": {
+        "mode": "done",
+        "variant": 0
+      },
+      "L6d": {
+        "mode": "done",
+        "variant": 0
+      },
+      "filler": [
+        2,
+        1
+      ]
+    },
+    "synthea_patient_id": "7b95b9d0-664b-20c8-b97b-51e24e73bf7d"
+  },
+  "request_date": "2026-11-29",
+  "requested_service": "ldct_screening"
+}

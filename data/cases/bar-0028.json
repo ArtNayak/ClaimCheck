@@ -1,0 +1,67 @@
+{
+  "case_id": "bar-0028",
+  "facts": {
+    "bmi": 33.0,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Housing unsatisfactory (finding)",
+      "Received higher education (finding)",
+      "Body mass index 30+ - obesity (finding)",
+      "Essential hypertension (disorder)",
+      "Osteoarthritis of knee (disorder)",
+      "Sleep disorder (disorder)",
+      "Obstructive sleep apnea syndrome (disorder)",
+      "Limited social contact (finding)",
+      "Ischemic heart disease (disorder)",
+      "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "History of coronary artery bypass grafting (situation)",
+      "Acute non-ST segment elevation myocardial infarction (disorder)",
+      "History of myocardial infarction (situation)",
+      "Stress (finding)",
+      "Full-time employment (finding)",
+      "Social isolation (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "NOT_MET",
+    "B2": "MET",
+    "B3": "MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "Completed a six-month physician-supervised weight management program without lasting weight loss. Vitals were reviewed and recorded by the nursing staff at the start of the visit.",
+    "visit": null
+  },
+  "patient": {
+    "age": 79,
+    "sex": "M"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "bmi_not_met"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 0
+      },
+      "filler": [
+        0
+      ]
+    },
+    "synthea_patient_id": "ebca6124-886a-65a2-bf51-df5665e48202"
+  },
+  "request_date": "2026-10-18",
+  "requested_service": "adjustable_banding"
+}

@@ -1,0 +1,73 @@
+{
+  "case_id": "ldct-0024",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [],
+    "ldct_order_present": true,
+    "lung_symptoms": false,
+    "pack_years": 20.8,
+    "smoking_status": "former",
+    "smoking_status_source": "augmented",
+    "years_since_quit": 8.0
+  },
+  "labels": {
+    "L1": "MET",
+    "L2": "MET",
+    "L3": "MET",
+    "L4": "MET",
+    "L5": "MET",
+    "L6a": "MET",
+    "L6b": "MET",
+    "L6c": "MET",
+    "L6d": "MISSING"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": "The patient had no further questions and left in stable condition. Screening eligibility was checked and documented with the patient during this visit. A shared decision-making discussion was held using a printed decision aid. Talked through annual adherence, comorbidity impact, and the patient's ability and willingness to undergo diagnosis and treatment. The medication list was reconciled with the patient during the encounter."
+  },
+  "patient": {
+    "age": 64,
+    "sex": "M"
+  },
+  "policy_id": "ncd_210_14",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.visit",
+      "facts.pack_years",
+      "facts.years_since_quit",
+      "facts.lung_symptoms",
+      "facts.ldct_order_present",
+      "facts.smoking_status"
+    ],
+    "mutations": [
+      "L6d_missing"
+    ],
+    "note_plan": {
+      "L6a": {
+        "mode": "done",
+        "variant": 4
+      },
+      "L6b": {
+        "mode": "done",
+        "variant": 0
+      },
+      "L6c": {
+        "mode": "done",
+        "variant": 5
+      },
+      "L6d": {
+        "mode": "absent",
+        "variant": 1
+      },
+      "filler": [
+        5,
+        1
+      ]
+    },
+    "synthea_patient_id": "a1fd144d-0272-1342-9f87-6a23f20ed5cd"
+  },
+  "request_date": "2026-12-03",
+  "requested_service": "ldct_screening"
+}

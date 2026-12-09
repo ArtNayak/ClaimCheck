@@ -1,0 +1,71 @@
+{
+  "case_id": "ldct-0016",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [],
+    "ldct_order_present": true,
+    "lung_symptoms": false,
+    "pack_years": 42.7,
+    "smoking_status": "current",
+    "smoking_status_source": "augmented",
+    "years_since_quit": null
+  },
+  "labels": {
+    "L1": "MET",
+    "L2": "MET",
+    "L3": "MET",
+    "L4": "MET",
+    "L5": "MET",
+    "L6a": "MET",
+    "L6b": "MET",
+    "L6c": "MET",
+    "L6d": "MET"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": "The medication list was reconciled with the patient during the encounter. Determined the patient is eligible for annual lung cancer screening after reviewing the history. We went through the decision aid together covering benefits and harms of screening. The visit included counseling on staying adherent to annual screening and on how comorbidities may affect later treatment. Counseled on the importance of quitting smoking and offered cessation medication and a quitline referral. Allergies were confirmed and the problem list was updated by the clinician."
+  },
+  "patient": {
+    "age": 58,
+    "sex": "M"
+  },
+  "policy_id": "ncd_210_14",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.visit",
+      "facts.pack_years",
+      "facts.years_since_quit",
+      "facts.lung_symptoms",
+      "facts.ldct_order_present",
+      "facts.smoking_status"
+    ],
+    "mutations": [],
+    "note_plan": {
+      "L6a": {
+        "mode": "done",
+        "variant": 2
+      },
+      "L6b": {
+        "mode": "done",
+        "variant": 1
+      },
+      "L6c": {
+        "mode": "done",
+        "variant": 4
+      },
+      "L6d": {
+        "mode": "done",
+        "variant": 0
+      },
+      "filler": [
+        1,
+        2
+      ]
+    },
+    "synthea_patient_id": "8fb9b89f-e554-d227-5904-3cbbedae42d0"
+  },
+  "request_date": "2026-09-29",
+  "requested_service": "ldct_screening"
+}

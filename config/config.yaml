@@ -17,7 +17,7 @@ retrieval:
 eval:
   thresholds: {structured_accuracy: 1.0, citation_hit_rate: 0.90, schema_validity: 1.0}
   goals: {note_accuracy: 0.85, false_met_rate: 0.05}   # reported, not gated
-  test_split_sha256: null         # set once in P2-T4, then frozen
+  test_split_sha256: 0656ef235b91e9d2bc32a785f586d5b1246b1226b330ed7c23302eb9dea7d5a1  # frozen in P2-T4
 audit:
   path: logs/audit.jsonl          # CLAIMCHECK_AUDIT_PATH env overrides
 seeds: {synthea: 42, augment: 7, mutate: 11, split: 13}

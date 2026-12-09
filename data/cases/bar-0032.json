@@ -1,0 +1,76 @@
+{
+  "case_id": "bar-0032",
+  "facts": {
+    "bmi": 32.8,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Risk activity involvement (finding)",
+      "History of appendectomy (situation)",
+      "Educated to high school level (finding)",
+      "Loss of teeth (disorder)",
+      "Body mass index 40+ - severely obese (finding)",
+      "Prediabetes (finding)",
+      "Anemia (disorder)",
+      "Body mass index 30+ - obesity (finding)",
+      "Osteoarthritis of knee (disorder)",
+      "Metabolic syndrome X (disorder)",
+      "Diabetes mellitus type 2 (disorder)",
+      "Hyperglycemia (disorder)",
+      "Hypertriglyceridemia (disorder)",
+      "Past pregnancy history of miscarriage (situation)",
+      "Disorder of kidney due to diabetes mellitus (disorder)",
+      "Has a criminal record (finding)",
+      "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+      "Proteinuria due to type 2 diabetes mellitus (disorder)",
+      "History of renal transplant (situation)",
+      "Hyperlipidemia (disorder)",
+      "Chronic kidney disease stage 1 (disorder)",
+      "Full-time employment (finding)",
+      "Medication review due (situation)",
+      "Stress (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "NOT_MET",
+    "B2": "MET",
+    "B3": "NOT_MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "No prior medical weight-loss treatment has been attempted. Allergies were confirmed and the problem list was updated by the clinician.",
+    "visit": null
+  },
+  "patient": {
+    "age": 83,
+    "sex": "F"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "prior_treatment_not_met",
+      "bmi_not_met"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "negation",
+        "variant": 0
+      },
+      "filler": [
+        2
+      ]
+    },
+    "synthea_patient_id": "01f72a06-0d81-377c-3e8e-53535071af7d"
+  },
+  "request_date": "2026-12-02",
+  "requested_service": "adjustable_banding"
+}

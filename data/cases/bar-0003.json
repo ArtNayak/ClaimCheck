@@ -1,0 +1,63 @@
+{
+  "case_id": "bar-0003",
+  "facts": {
+    "bmi": 32.5,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Risk activity involvement (finding)",
+      "Only received primary school education (finding)",
+      "Body mass index 30+ - obesity (finding)",
+      "Has a criminal record (finding)",
+      "Chronic sinusitis (disorder)",
+      "Sleep disorder (disorder)",
+      "Obstructive sleep apnea syndrome (disorder)",
+      "Refugee (person)",
+      "Stress (finding)",
+      "Part-time employment (finding)",
+      "Victim of intimate partner abuse (finding)",
+      "Viral sinusitis (disorder)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "NOT_MET",
+    "B2": "MET",
+    "B3": "MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "A medically supervised diet and exercise program was finished and the patient regained the lost weight. The patient had no further questions and left in stable condition.",
+    "visit": null
+  },
+  "patient": {
+    "age": 53,
+    "sex": "M"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "bmi_not_met"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 3
+      },
+      "filler": [
+        5
+      ]
+    },
+    "synthea_patient_id": "81d4a747-8711-6309-e958-a729f333cdaa"
+  },
+  "request_date": "2026-09-30",
+  "requested_service": "gastric_bypass"
+}

@@ -80,7 +80,7 @@ def derived():
     """Synthetic stand-in for derive_patients output: 10 natural bariatric bases, rest need BMI."""
     import pandas as pd
 
-    n = 120
+    n = 240
     return pd.DataFrame(
         {
             "patient_id": [f"p{i}" for i in range(n)],

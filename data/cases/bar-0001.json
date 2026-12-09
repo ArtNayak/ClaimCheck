@@ -1,0 +1,60 @@
+{
+  "case_id": "bar-0001",
+  "facts": {
+    "bmi": 48.6,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Only received primary school education (finding)",
+      "Body mass index 40+ - severely obese (finding)",
+      "Prediabetes (finding)",
+      "Loss of teeth (disorder)",
+      "Localized  primary osteoarthritis of the hand (disorder)",
+      "Sleep disorder (disorder)",
+      "Full-time employment (finding)",
+      "Stress (finding)",
+      "Gingivitis (disorder)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MISSING",
+    "B3": "MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "A medically supervised diet and exercise program was finished and the patient regained the lost weight. Allergies were confirmed and the problem list was updated by the clinician.",
+    "visit": null
+  },
+  "patient": {
+    "age": 66,
+    "sex": "F"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "comorbidity_missing"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 3
+      },
+      "filler": [
+        2
+      ]
+    },
+    "synthea_patient_id": "e8f1f1ca-1475-0432-c105-4c672644a60c"
+  },
+  "request_date": "2026-05-23",
+  "requested_service": "adjustable_banding"
+}

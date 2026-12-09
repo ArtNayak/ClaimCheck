@@ -1,0 +1,65 @@
+{
+  "case_id": "bar-0040",
+  "facts": {
+    "bmi": 41.6,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Only received primary school education (finding)",
+      "Body mass index 40+ - severely obese (finding)",
+      "Prediabetes (finding)",
+      "Anemia (disorder)",
+      "Victim of intimate partner abuse (finding)",
+      "Sleep disorder (disorder)",
+      "Sleep apnea (disorder)",
+      "Hyperlipidemia (disorder)",
+      "Medication review due (situation)",
+      "Ischemic heart disease (disorder)",
+      "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "Social isolation (finding)",
+      "Part-time employment (finding)",
+      "Stress (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MET",
+    "B3": "MET",
+    "B4": "NEEDS_REVIEW"
+  },
+  "notes": {
+    "prior_treatment": "Took part in a supervised dietitian program for most of a year, but the weight loss failed to last. The medication list was reconciled with the patient during the encounter.",
+    "visit": null
+  },
+  "patient": {
+    "age": 59,
+    "sex": "M"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "sleeve"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 2
+      },
+      "filler": [
+        1
+      ]
+    },
+    "synthea_patient_id": "27dbccbd-09c2-ffea-f1cd-d90717f54bfb"
+  },
+  "request_date": "2026-07-10",
+  "requested_service": "sleeve_gastrectomy"
+}

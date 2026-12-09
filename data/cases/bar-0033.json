@@ -1,0 +1,73 @@
+{
+  "case_id": "bar-0033",
+  "facts": {
+    "bmi": 37.8,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Educated to high school level (finding)",
+      "Body mass index 30+ - obesity (finding)",
+      "Sleep disorder (disorder)",
+      "Sleep apnea (disorder)",
+      "Essential hypertension (disorder)",
+      "Has a criminal record (finding)",
+      "Osteoarthritis of hip (disorder)",
+      "Metabolic syndrome X (disorder)",
+      "Prediabetes (finding)",
+      "Anemia (disorder)",
+      "Aortic valve regurgitation (disorder)",
+      "Chronic kidney disease stage 1 (disorder)",
+      "Disorder of kidney due to diabetes mellitus (disorder)",
+      "Ischemic heart disease (disorder)",
+      "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "Chronic kidney disease stage 2 (disorder)",
+      "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+      "History of aortic valve replacement (situation)",
+      "Chronic pain (finding)",
+      "Full-time employment (finding)",
+      "Medication review due (situation)",
+      "Stress (finding)",
+      "Unhealthy alcohol drinking behavior (finding)",
+      "Gingivitis (disorder)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MET",
+    "B3": "MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "A medically supervised diet and exercise program was finished and the patient regained the lost weight. The medication list was reconciled with the patient during the encounter.",
+    "visit": null
+  },
+  "patient": {
+    "age": 77,
+    "sex": "M"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 3
+      },
+      "filler": [
+        1
+      ]
+    },
+    "synthea_patient_id": "8956a923-e01b-d139-2c64-42320da8ee88"
+  },
+  "request_date": "2026-11-01",
+  "requested_service": "adjustable_banding"
+}

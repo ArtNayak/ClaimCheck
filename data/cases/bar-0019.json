@@ -1,0 +1,65 @@
+{
+  "case_id": "bar-0019",
+  "facts": {
+    "bmi": 35.5,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Adolescent idiopathic scoliosis (disorder)",
+      "Risk activity involvement (finding)",
+      "Housing unsatisfactory (finding)",
+      "Received higher education (finding)",
+      "Body mass index 30+ - obesity (finding)",
+      "Past pregnancy history of miscarriage (situation)",
+      "Sleep disorder (disorder)",
+      "Obstructive sleep apnea syndrome (disorder)",
+      "Chronic sinusitis (disorder)",
+      "Victim of intimate partner abuse (finding)",
+      "Stress (finding)",
+      "Ischemic heart disease (disorder)",
+      "Full-time employment (finding)",
+      "Has a criminal record (finding)",
+      "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "History of coronary artery bypass grafting (situation)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MET",
+    "B3": "MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "Completed a six-month physician-supervised weight management program without lasting weight loss. Recent outside records were reviewed and filed in the chart for reference.",
+    "visit": null
+  },
+  "patient": {
+    "age": 81,
+    "sex": "F"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 0
+      },
+      "filler": [
+        4
+      ]
+    },
+    "synthea_patient_id": "a59ab955-25de-73bd-0c28-7a1bb7fefdca"
+  },
+  "request_date": "2026-10-28",
+  "requested_service": "adjustable_banding"
+}

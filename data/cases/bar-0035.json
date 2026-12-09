@@ -1,0 +1,78 @@
+{
+  "case_id": "bar-0035",
+  "facts": {
+    "bmi": 39.7,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Seizure disorder (disorder)",
+      "History of seizure (situation)",
+      "Epilepsy (disorder)",
+      "Received higher education (finding)",
+      "Body mass index 30+ - obesity (finding)",
+      "Has a criminal record (finding)",
+      "Prediabetes (finding)",
+      "Sleep disorder (disorder)",
+      "Metabolic syndrome X (disorder)",
+      "Past pregnancy history of miscarriage (situation)",
+      "Osteoarthritis of knee (disorder)",
+      "Chronic kidney disease stage 1 (disorder)",
+      "Disorder of kidney due to diabetes mellitus (disorder)",
+      "Hyperlipidemia (disorder)",
+      "Chronic kidney disease stage 2 (disorder)",
+      "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+      "Chronic sinusitis (disorder)",
+      "Ischemic heart disease (disorder)",
+      "Loss of teeth (disorder)",
+      "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "History of coronary artery bypass grafting (situation)",
+      "Osteoporosis (disorder)",
+      "Full-time employment (finding)",
+      "Medication review due (situation)",
+      "Social isolation (finding)",
+      "Limited social contact (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MISSING",
+    "B3": "MET",
+    "B4": "NEEDS_REVIEW"
+  },
+  "notes": {
+    "prior_treatment": "Medical weight-loss treatment under physician supervision was unsuccessful and the weight was regained. Recent outside records were reviewed and filed in the chart for reference.",
+    "visit": null
+  },
+  "patient": {
+    "age": 81,
+    "sex": "F"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "sleeve",
+      "comorbidity_missing"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 1
+      },
+      "filler": [
+        4
+      ]
+    },
+    "synthea_patient_id": "32a0fede-cacb-632e-07e1-144b6abe5061"
+  },
+  "request_date": "2026-10-07",
+  "requested_service": "sleeve_gastrectomy"
+}

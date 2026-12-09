@@ -1,0 +1,79 @@
+{
+  "case_id": "bar-0012",
+  "facts": {
+    "bmi": 35.3,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Serving in military service (finding)",
+      "Only received primary school education (finding)",
+      "Transport problem (finding)",
+      "Body mass index 30+ - obesity (finding)",
+      "Impacted molars (disorder)",
+      "Chronic pain (finding)",
+      "Chronic intractable migraine without aura (disorder)",
+      "Dependent drug abuse (disorder)",
+      "Essential hypertension (disorder)",
+      "Lack of access to transportation (finding)",
+      "Ischemic heart disease (disorder)",
+      "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "History of coronary artery bypass grafting (situation)",
+      "Metabolic syndrome X (disorder)",
+      "Prediabetes (finding)",
+      "Anemia (disorder)",
+      "Hyperlipidemia (disorder)",
+      "Chronic sinusitis (disorder)",
+      "Chronic kidney disease stage 1 (disorder)",
+      "Disorder of kidney due to diabetes mellitus (disorder)",
+      "Refugee (person)",
+      "Chronic kidney disease stage 2 (disorder)",
+      "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+      "Has a criminal record (finding)",
+      "Medication review due (situation)",
+      "Chronic kidney disease stage 3 (disorder)",
+      "Proteinuria due to type 2 diabetes mellitus (disorder)",
+      "Full-time employment (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MET",
+    "B3": "MISSING",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": null
+  },
+  "patient": {
+    "age": 70,
+    "sex": "M"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "prior_treatment_missing"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "absent",
+        "variant": 1
+      },
+      "filler": [
+        3
+      ]
+    },
+    "synthea_patient_id": "c057c32a-80d7-0864-35c7-6e6b551b4eba"
+  },
+  "request_date": "2026-12-05",
+  "requested_service": "adjustable_banding"
+}

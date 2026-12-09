@@ -1,0 +1,71 @@
+{
+  "case_id": "ldct-0030",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [],
+    "ldct_order_present": true,
+    "lung_symptoms": false,
+    "pack_years": 39.5,
+    "smoking_status": "current",
+    "smoking_status_source": "augmented",
+    "years_since_quit": null
+  },
+  "labels": {
+    "L1": "MET",
+    "L2": "MET",
+    "L3": "MET",
+    "L4": "MET",
+    "L5": "MET",
+    "L6a": "MET",
+    "L6b": "MET",
+    "L6c": "MET",
+    "L6d": "MET"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": "The medication list was reconciled with the patient during the encounter. The counseling visit confirmed that the patient meets the eligibility criteria for screening. A shared decision-making discussion was held using a printed decision aid. Discussed the importance of annual screening adherence, how existing comorbidities affect screening, and the patient's willingness to undergo diagnosis and treatment. Counseled on the importance of quitting smoking and offered cessation medication and a quitline referral. Recent outside records were reviewed and filed in the chart for reference."
+  },
+  "patient": {
+    "age": 59,
+    "sex": "M"
+  },
+  "policy_id": "ncd_210_14",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.visit",
+      "facts.pack_years",
+      "facts.years_since_quit",
+      "facts.lung_symptoms",
+      "facts.ldct_order_present",
+      "facts.smoking_status"
+    ],
+    "mutations": [],
+    "note_plan": {
+      "L6a": {
+        "mode": "done",
+        "variant": 3
+      },
+      "L6b": {
+        "mode": "done",
+        "variant": 0
+      },
+      "L6c": {
+        "mode": "done",
+        "variant": 0
+      },
+      "L6d": {
+        "mode": "done",
+        "variant": 0
+      },
+      "filler": [
+        1,
+        4
+      ]
+    },
+    "synthea_patient_id": "febdc17b-bfdf-c47c-c1cf-3a7d6af8dc12"
+  },
+  "request_date": "2026-12-04",
+  "requested_service": "ldct_screening"
+}

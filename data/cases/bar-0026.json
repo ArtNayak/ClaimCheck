@@ -1,0 +1,75 @@
+{
+  "case_id": "bar-0026",
+  "facts": {
+    "bmi": 47.3,
+    "bmi_source": "augmented",
+    "conditions": [
+      "Serving in military service (finding)",
+      "Housing unsatisfactory (finding)",
+      "Received higher education (finding)",
+      "Body mass index 30+ - obesity (finding)",
+      "Prediabetes (finding)",
+      "Anemia (disorder)",
+      "Opioid abuse",
+      "Smokes tobacco daily (finding)",
+      "Essential hypertension (disorder)",
+      "Metabolic syndrome X (disorder)",
+      "Has a criminal record (finding)",
+      "Chronic kidney disease stage 1 (disorder)",
+      "Disorder of kidney due to diabetes mellitus (disorder)",
+      "Chronic kidney disease stage 2 (disorder)",
+      "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+      "Neoplasm of prostate (disorder)",
+      "Carcinoma in situ of prostate (disorder)",
+      "Ischemic heart disease (disorder)",
+      "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "Chronic kidney disease stage 3 (disorder)",
+      "Proteinuria due to type 2 diabetes mellitus (disorder)",
+      "Alzheimer's disease (disorder)",
+      "Medication review due (situation)",
+      "Unemployed (finding)",
+      "Stress (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MET",
+    "B3": "MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "Took part in a supervised dietitian program for most of a year, but the weight loss failed to last. The patient had no further questions and left in stable condition.",
+    "visit": null
+  },
+  "patient": {
+    "age": 83,
+    "sex": "M"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment",
+      "facts.bmi"
+    ],
+    "mutations": [],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 2
+      },
+      "filler": [
+        5
+      ]
+    },
+    "synthea_patient_id": "82398866-82a8-3c16-2402-7e310f9ad77c"
+  },
+  "request_date": "2026-11-22",
+  "requested_service": "adjustable_banding"
+}

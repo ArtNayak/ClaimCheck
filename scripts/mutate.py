@@ -13,14 +13,20 @@ from functools import cache
 from pathlib import Path
 from typing import NamedTuple
 
+from app.cases import split_sha256
 from app.schemas import AppConfig, load_config, load_requirements
 from scripts.notes import TEMPLATES, render, template_key
 
+NL = chr(10)
 POLICIES = {"ncd_100_1": "bar", "ncd_210_14": "ldct"}
 NOTE_FIELD = {"ncd_100_1": "prior_treatment", "ncd_210_14": "visit"}
 # ADR-008 allocation per policy: 10 compliant, 24 singles, 6 doubles; dev takes 3 + 6 + 1.
 N_COMPLIANT, N_DOUBLE = 10, 6
 DEV_PER_STRATUM = {0: 3, 1: 6, 2: 1}  # keyed by number of mutations
+# Dev must contain these so prompt tuning sees every note requirement (user check, P2-T4).
+DEV_REQUIRED_NAMES = {"prior_treatment_missing", "prior_treatment_not_met"}
+DEV_REQUIRED_ELEMENTS = ("L6a", "L6b", "L6c", "L6d")
+MAX_SPLIT_DRAWS = 10_000
 SINGLES = {
     "ncd_100_1": {
         "bmi_not_met": 3, "bmi_missing": 3, "comorbidity_missing": 6,
@@ -161,17 +167,37 @@ def allocate(policy_id: str, rng: random.Random) -> list[list[str]]:
     return out
 
 
+def _dev_covers(cases_by_id: dict[str, dict], dev: list[str]) -> bool:
+    names = {n for i in dev for n in cases_by_id[i]["provenance"]["mutations"]}
+    return DEV_REQUIRED_NAMES <= names and all(
+        any(n.startswith(e) for n in names) for e in DEV_REQUIRED_ELEMENTS
+    )
+
+
 def make_split(cases: list[dict], rng: random.Random) -> dict[str, list[str]]:
-    """Stratified per policy and per number of mutations; both lists sorted."""
-    dev: list[str] = []
-    for policy in POLICIES:
-        for n_mut, n_dev in DEV_PER_STRATUM.items():
-            ids = sorted(
-                c["case_id"]
-                for c in cases
-                if c["policy_id"] == policy and len(c["provenance"]["mutations"]) == n_mut
-            )
-            dev += rng.sample(ids, n_dev)
+    """Stratified per policy and per number of mutations; both lists sorted.
+
+    Dev is re-drawn (seeded) until it holds both B3 mutations and one of each L6a-d, so prompt
+    tuning sees every note requirement.
+    """
+    strata = {
+        (policy, n_mut): sorted(
+            c["case_id"]
+            for c in cases
+            if c["policy_id"] == policy and len(c["provenance"]["mutations"]) == n_mut
+        )
+        for policy in POLICIES
+        for n_mut in DEV_PER_STRATUM
+    }
+    by_id = {c["case_id"]: c for c in cases}
+    for _ in range(MAX_SPLIT_DRAWS):
+        dev = [
+            i for (_, n_mut), ids in strata.items() for i in rng.sample(ids, DEV_PER_STRATUM[n_mut])
+        ]
+        if _dev_covers(by_id, dev):
+            break
+    else:
+        raise ValueError("no dev draw covers the required mutations")
     dev_set = set(dev)
     return {
         "dev": sorted(dev_set),
@@ -217,11 +243,29 @@ def _report(cases: list[dict], split: dict[str, list[str]]) -> None:
         print(json.dumps(c, indent=2))
 
 
+def _write(cases: list[dict], split: dict[str, list[str]], cases_dir: Path) -> str:
+    cases_dir.mkdir(parents=True, exist_ok=True)
+    for c in cases:
+        text = json.dumps(c, indent=2, sort_keys=True) + NL
+        (cases_dir / f"{c['case_id']}.json").write_text(text, encoding="utf-8", newline=NL)
+    (cases_dir / "split.json").write_text(
+        json.dumps(split, indent=2) + NL, encoding="utf-8", newline=NL
+    )
+    return split_sha256(split, cases_dir)
+
+
 def main(argv: list[str] | None = None) -> int:
+    """Dry run by default; `--write` writes the files and prints the freeze hash (P2-T4)."""
     cfg = load_config()
     pool = [json.loads(line) for line in Path(cfg.paths.base_pool).read_text("utf-8").splitlines()]
     cases, split = generate(pool, cfg)
-    _report(cases, split)
+    if "--write" not in (argv if argv is not None else sys.argv[1:]):
+        _report(cases, split)
+        return 0
+    if cfg.eval.test_split_sha256:
+        print("STOP: eval.test_split_sha256 is set; the cases are frozen.", file=sys.stderr)
+        return 1
+    print("test_split_sha256:", _write(cases, split, Path(cfg.paths.cases_dir)))
     return 0
 
 

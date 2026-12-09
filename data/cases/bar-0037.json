@@ -1,0 +1,71 @@
+{
+  "case_id": "bar-0037",
+  "facts": {
+    "bmi": 42.3,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Received higher education (finding)",
+      "Body mass index 40+ - severely obese (finding)",
+      "Prediabetes (finding)",
+      "Anemia (disorder)",
+      "Diabetes mellitus type 2 (disorder)",
+      "Essential hypertension (disorder)",
+      "Hyperglycemia (disorder)",
+      "Hypertriglyceridemia (disorder)",
+      "Metabolic syndrome X (disorder)",
+      "Localized  primary osteoarthritis of the hand (disorder)",
+      "Ischemic heart disease (disorder)",
+      "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "Neuropathy due to type 2 diabetes mellitus (disorder)",
+      "Acute ST segment elevation myocardial infarction (disorder)",
+      "History of myocardial infarction (situation)",
+      "Chronic kidney disease stage 1 (disorder)",
+      "Disorder of kidney due to diabetes mellitus (disorder)",
+      "Chronic kidney disease stage 2 (disorder)",
+      "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+      "Chronic kidney disease stage 3 (disorder)",
+      "Proteinuria due to type 2 diabetes mellitus (disorder)",
+      "Full-time employment (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MET",
+    "B3": "MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "Prior physician-supervised treatment for obesity was unsuccessful, with weight regained after the program ended. The patient had no further questions and left in stable condition.",
+    "visit": null
+  },
+  "patient": {
+    "age": 81,
+    "sex": "M"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 4
+      },
+      "filler": [
+        5
+      ]
+    },
+    "synthea_patient_id": "8d1078b3-fbb1-dee6-c12c-2788867f3513"
+  },
+  "request_date": "2026-12-03",
+  "requested_service": "adjustable_banding"
+}

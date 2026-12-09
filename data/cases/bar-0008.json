@@ -1,0 +1,65 @@
+{
+  "case_id": "bar-0008",
+  "facts": {
+    "bmi": 35.5,
+    "bmi_source": "synthea",
+    "conditions": [
+      "History of appendectomy (situation)",
+      "Risk activity involvement (finding)",
+      "Received higher education (finding)",
+      "Lack of access to transportation (finding)",
+      "Has a criminal record (finding)",
+      "Transport problem (finding)",
+      "Body mass index 30+ - obesity (finding)",
+      "Dependent drug abuse (disorder)",
+      "Sleep disorder (disorder)",
+      "Obstructive sleep apnea syndrome (disorder)",
+      "Victim of intimate partner abuse (finding)",
+      "Ischemic heart disease (disorder)",
+      "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "History of coronary artery bypass grafting (situation)",
+      "Full-time employment (finding)",
+      "Stress (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MET",
+    "B3": "MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "Took part in a supervised dietitian program for most of a year, but the weight loss failed to last. Vitals were reviewed and recorded by the nursing staff at the start of the visit.",
+    "visit": null
+  },
+  "patient": {
+    "age": 63,
+    "sex": "M"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 2
+      },
+      "filler": [
+        0
+      ]
+    },
+    "synthea_patient_id": "8245207d-08cb-27a0-0f72-b661e2f411cd"
+  },
+  "request_date": "2026-08-10",
+  "requested_service": "gastric_bypass"
+}

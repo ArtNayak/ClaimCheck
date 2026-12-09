@@ -1,0 +1,71 @@
+{
+  "case_id": "ldct-0029",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [],
+    "ldct_order_present": true,
+    "lung_symptoms": false,
+    "pack_years": 54.6,
+    "smoking_status": "current",
+    "smoking_status_source": "augmented",
+    "years_since_quit": null
+  },
+  "labels": {
+    "L1": "MET",
+    "L2": "MET",
+    "L3": "MET",
+    "L4": "MET",
+    "L5": "MET",
+    "L6a": "MET",
+    "L6b": "MET",
+    "L6c": "MET",
+    "L6d": "MET"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": "Vitals were reviewed and recorded by the nursing staff at the start of the visit. The counseling visit confirmed that the patient meets the eligibility criteria for screening. Used a patient decision aid during a shared decision-making conversation about screening. The visit included counseling on staying adherent to annual screening and on how comorbidities may affect later treatment. Counseled on the importance of quitting smoking and offered cessation medication and a quitline referral. Allergies were confirmed and the problem list was updated by the clinician."
+  },
+  "patient": {
+    "age": 65,
+    "sex": "F"
+  },
+  "policy_id": "ncd_210_14",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.visit",
+      "facts.pack_years",
+      "facts.years_since_quit",
+      "facts.lung_symptoms",
+      "facts.ldct_order_present",
+      "facts.smoking_status"
+    ],
+    "mutations": [],
+    "note_plan": {
+      "L6a": {
+        "mode": "done",
+        "variant": 3
+      },
+      "L6b": {
+        "mode": "done",
+        "variant": 4
+      },
+      "L6c": {
+        "mode": "done",
+        "variant": 4
+      },
+      "L6d": {
+        "mode": "done",
+        "variant": 0
+      },
+      "filler": [
+        0,
+        2
+      ]
+    },
+    "synthea_patient_id": "2a89ee40-606f-4df2-9e77-80aeb1304f4f"
+  },
+  "request_date": "2026-11-21",
+  "requested_service": "ldct_screening"
+}

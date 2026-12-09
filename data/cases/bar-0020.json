@@ -1,0 +1,63 @@
+{
+  "case_id": "bar-0020",
+  "facts": {
+    "bmi": 35.2,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Risk activity involvement (finding)",
+      "Received higher education (finding)",
+      "Body mass index 30+ - obesity (finding)",
+      "Sepsis (disorder)",
+      "Sleep disorder (disorder)",
+      "Acute non-ST segment elevation myocardial infarction (disorder)",
+      "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "History of myocardial infarction (situation)",
+      "Stress (finding)",
+      "Medication review due (situation)",
+      "Not in labor force (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MISSING",
+    "B3": "MISSING",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": null
+  },
+  "patient": {
+    "age": 66,
+    "sex": "M"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "comorbidity_missing",
+      "prior_treatment_missing"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "absent",
+        "variant": 5
+      },
+      "filler": [
+        5
+      ]
+    },
+    "synthea_patient_id": "bad41279-979a-a9c4-59ce-3b4f59941f39"
+  },
+  "request_date": "2026-10-31",
+  "requested_service": "gastric_bypass"
+}

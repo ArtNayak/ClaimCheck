@@ -1,0 +1,61 @@
+{
+  "case_id": "bar-0007",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [
+      "Only received primary school education (finding)",
+      "Chronic sinusitis (disorder)",
+      "Body mass index 40+ - severely obese (finding)",
+      "Recurrent urinary tract infection (disorder)",
+      "Past pregnancy history of miscarriage (situation)",
+      "Osteoarthritis of knee (disorder)",
+      "Essential hypertension (disorder)",
+      "Limited social contact (finding)",
+      "Full-time employment (finding)",
+      "Stress (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MISSING",
+    "B2": "MET",
+    "B3": "MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "Completed a six-month physician-supervised weight management program without lasting weight loss. The patient arrived on time and was accompanied by a family member.",
+    "visit": null
+  },
+  "patient": {
+    "age": 68,
+    "sex": "F"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "bmi_missing"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 0
+      },
+      "filler": [
+        3
+      ]
+    },
+    "synthea_patient_id": "b9b2b380-da68-4947-f29f-80aa1fe0b6ca"
+  },
+  "request_date": "2026-03-23",
+  "requested_service": "duodenal_switch"
+}

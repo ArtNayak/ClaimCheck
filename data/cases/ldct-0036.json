@@ -1,0 +1,73 @@
+{
+  "case_id": "ldct-0036",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [],
+    "ldct_order_present": true,
+    "lung_symptoms": false,
+    "pack_years": 32.2,
+    "smoking_status": "current",
+    "smoking_status_source": "augmented",
+    "years_since_quit": null
+  },
+  "labels": {
+    "L1": "MET",
+    "L2": "MET",
+    "L3": "MET",
+    "L4": "MET",
+    "L5": "MET",
+    "L6a": "MISSING",
+    "L6b": "MET",
+    "L6c": "MET",
+    "L6d": "MET"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": "The patient had no further questions and left in stable condition. Walked through a decision aid with the patient as part of the shared decision-making visit. Reviewed with the patient the need for annual screening adherence, the impact of comorbidities, and willingness to proceed with treatment if needed. Reviewed ways to quit smoking, including medication and counseling, during this visit. The medication list was reconciled with the patient during the encounter."
+  },
+  "patient": {
+    "age": 70,
+    "sex": "M"
+  },
+  "policy_id": "ncd_210_14",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.visit",
+      "facts.pack_years",
+      "facts.years_since_quit",
+      "facts.lung_symptoms",
+      "facts.ldct_order_present",
+      "facts.smoking_status"
+    ],
+    "mutations": [
+      "L6a_missing"
+    ],
+    "note_plan": {
+      "L6a": {
+        "mode": "absent",
+        "variant": 2
+      },
+      "L6b": {
+        "mode": "done",
+        "variant": 5
+      },
+      "L6c": {
+        "mode": "done",
+        "variant": 2
+      },
+      "L6d": {
+        "mode": "done",
+        "variant": 4
+      },
+      "filler": [
+        5,
+        1
+      ]
+    },
+    "synthea_patient_id": "97a7a416-77e3-6052-738a-0f358c16a8b6"
+  },
+  "request_date": "2026-09-11",
+  "requested_service": "ldct_screening"
+}

@@ -1,0 +1,68 @@
+{
+  "case_id": "bar-0036",
+  "facts": {
+    "bmi": 31.5,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Chronic sinusitis (disorder)",
+      "Educated to high school level (finding)",
+      "Has a criminal record (finding)",
+      "Body mass index 30+ - obesity (finding)",
+      "Sleep disorder (disorder)",
+      "Sleep apnea (disorder)",
+      "Limited social contact (finding)",
+      "Acute non-ST segment elevation myocardial infarction (disorder)",
+      "History of myocardial infarction (situation)",
+      "Prediabetes (finding)",
+      "Anemia (disorder)",
+      "Ischemic heart disease (disorder)",
+      "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "History of coronary artery bypass grafting (situation)",
+      "Part-time employment (finding)",
+      "Stress (finding)",
+      "Gingivitis (disorder)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "NOT_MET",
+    "B2": "MET",
+    "B3": "MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "Prior physician-supervised treatment for obesity was unsuccessful, with weight regained after the program ended. The patient arrived on time and was accompanied by a family member.",
+    "visit": null
+  },
+  "patient": {
+    "age": 56,
+    "sex": "M"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "bmi_not_met"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 4
+      },
+      "filler": [
+        3
+      ]
+    },
+    "synthea_patient_id": "55981625-6d12-eeab-1bac-cb6443759ff3"
+  },
+  "request_date": "2026-01-18",
+  "requested_service": "duodenal_switch"
+}

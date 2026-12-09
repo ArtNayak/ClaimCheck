@@ -184,7 +184,10 @@ def build_base_pool(
         cases.append(case)
 
     # LDCT: smoking is augmented for every age-eligible patient (CHECKPOINT A decision).
-    in_age = [r for r in rows if r.age is not None and lo <= r.age <= hi]
+    used = {row.patient_id for row, _ in picked}  # one patient never backs two cases
+    in_age = [
+        r for r in rows if r.age is not None and lo <= r.age <= hi and r.patient_id not in used
+    ]
     natural_smokers = sum(r.smoking_status in ("current", "former") for r in in_age)
     drawn = [rng.choices(list(SMOKING_WEIGHTS), list(SMOKING_WEIGHTS.values()))[0] for _ in in_age]
     smokers = [(r, s) for r, s in zip(in_age, drawn, strict=True) if s != "never"]

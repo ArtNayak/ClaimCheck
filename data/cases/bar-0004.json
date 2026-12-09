@@ -1,0 +1,69 @@
+{
+  "case_id": "bar-0004",
+  "facts": {
+    "bmi": 33.8,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Educated to high school level (finding)",
+      "Transport problem (finding)",
+      "Loss of teeth (disorder)",
+      "Lack of access to transportation (finding)",
+      "Body mass index 30+ - obesity (finding)",
+      "Essential hypertension (disorder)",
+      "Disorder of kidney due to diabetes mellitus (disorder)",
+      "Prediabetes (finding)",
+      "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+      "Metabolic syndrome X (disorder)",
+      "Proteinuria due to type 2 diabetes mellitus (disorder)",
+      "Anemia (disorder)",
+      "History of renal transplant (situation)",
+      "Osteoporosis (disorder)",
+      "Stress (finding)",
+      "Victim of intimate partner abuse (finding)",
+      "Part-time employment (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "NOT_MET",
+    "B2": "MET",
+    "B3": "MET",
+    "B4": "NOT_MET"
+  },
+  "notes": {
+    "prior_treatment": "Completed a six-month physician-supervised weight management program without lasting weight loss. The patient had no further questions and left in stable condition.",
+    "visit": null
+  },
+  "patient": {
+    "age": 73,
+    "sex": "M"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "balloon",
+      "bmi_not_met"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 0
+      },
+      "filler": [
+        5
+      ]
+    },
+    "synthea_patient_id": "493579f1-011e-bf6c-7371-40f878baffce"
+  },
+  "request_date": "2026-08-25",
+  "requested_service": "gastric_balloon"
+}

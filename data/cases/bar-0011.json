@@ -1,0 +1,60 @@
+{
+  "case_id": "bar-0011",
+  "facts": {
+    "bmi": 36.0,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Adolescent idiopathic scoliosis (disorder)",
+      "Received higher education (finding)",
+      "Prediabetes (finding)",
+      "Body mass index 30+ - obesity (finding)",
+      "Anemia (disorder)",
+      "Essential hypertension (disorder)",
+      "Part-time employment (finding)",
+      "Stress (finding)",
+      "Gingivitis (disorder)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MET",
+    "B3": "MET",
+    "B4": "NOT_MET"
+  },
+  "notes": {
+    "prior_treatment": "A medically supervised diet and exercise program was finished and the patient regained the lost weight. Allergies were confirmed and the problem list was updated by the clinician.",
+    "visit": null
+  },
+  "patient": {
+    "age": 60,
+    "sex": "F"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "balloon"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 3
+      },
+      "filler": [
+        2
+      ]
+    },
+    "synthea_patient_id": "f19ff56b-7c76-3d82-e778-153f81bae081"
+  },
+  "request_date": "2026-01-09",
+  "requested_service": "gastric_balloon"
+}

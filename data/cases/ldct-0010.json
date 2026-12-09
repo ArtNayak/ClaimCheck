@@ -1,0 +1,71 @@
+{
+  "case_id": "ldct-0010",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [],
+    "ldct_order_present": true,
+    "lung_symptoms": false,
+    "pack_years": 47.7,
+    "smoking_status": "former",
+    "smoking_status_source": "augmented",
+    "years_since_quit": 3.0
+  },
+  "labels": {
+    "L1": "MET",
+    "L2": "MET",
+    "L3": "MET",
+    "L4": "MET",
+    "L5": "MET",
+    "L6a": "MET",
+    "L6b": "MET",
+    "L6c": "MET",
+    "L6d": "MET"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": "Recent outside records were reviewed and filed in the chart for reference. Completed an eligibility determination for lung cancer screening at the counseling visit. Used a patient decision aid during a shared decision-making conversation about screening. Reviewed with the patient the need for annual screening adherence, the impact of comorbidities, and willingness to proceed with treatment if needed. Praised the patient's progress and counseled on continuing to avoid cigarette smoking. The patient arrived on time and was accompanied by a family member."
+  },
+  "patient": {
+    "age": 72,
+    "sex": "F"
+  },
+  "policy_id": "ncd_210_14",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.visit",
+      "facts.pack_years",
+      "facts.years_since_quit",
+      "facts.lung_symptoms",
+      "facts.ldct_order_present",
+      "facts.smoking_status"
+    ],
+    "mutations": [],
+    "note_plan": {
+      "L6a": {
+        "mode": "done",
+        "variant": 5
+      },
+      "L6b": {
+        "mode": "done",
+        "variant": 4
+      },
+      "L6c": {
+        "mode": "done",
+        "variant": 2
+      },
+      "L6d": {
+        "mode": "done",
+        "variant": 4
+      },
+      "filler": [
+        4,
+        3
+      ]
+    },
+    "synthea_patient_id": "8d5c8471-114b-2f10-b54a-ea5635d7080d"
+  },
+  "request_date": "2026-10-03",
+  "requested_service": "ldct_screening"
+}

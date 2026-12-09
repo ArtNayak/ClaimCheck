@@ -1,0 +1,73 @@
+{
+  "case_id": "ldct-0009",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [],
+    "ldct_order_present": true,
+    "lung_symptoms": false,
+    "pack_years": 10.8,
+    "smoking_status": "current",
+    "smoking_status_source": "augmented",
+    "years_since_quit": null
+  },
+  "labels": {
+    "L1": "MET",
+    "L2": "MET",
+    "L3": "NOT_MET",
+    "L4": "MET",
+    "L5": "MET",
+    "L6a": "MET",
+    "L6b": "MET",
+    "L6c": "MET",
+    "L6d": "MET"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": "Vitals were reviewed and recorded by the nursing staff at the start of the visit. Reviewed screening criteria with the patient and confirmed eligibility for lung cancer screening. We went through the decision aid together covering benefits and harms of screening. Reviewed with the patient the need for annual screening adherence, the impact of comorbidities, and willingness to proceed with treatment if needed. Reviewed ways to quit smoking, including medication and counseling, during this visit. The patient arrived on time and was accompanied by a family member."
+  },
+  "patient": {
+    "age": 64,
+    "sex": "F"
+  },
+  "policy_id": "ncd_210_14",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.visit",
+      "facts.pack_years",
+      "facts.years_since_quit",
+      "facts.lung_symptoms",
+      "facts.ldct_order_present",
+      "facts.smoking_status"
+    ],
+    "mutations": [
+      "pack_years_low"
+    ],
+    "note_plan": {
+      "L6a": {
+        "mode": "done",
+        "variant": 0
+      },
+      "L6b": {
+        "mode": "done",
+        "variant": 1
+      },
+      "L6c": {
+        "mode": "done",
+        "variant": 2
+      },
+      "L6d": {
+        "mode": "done",
+        "variant": 4
+      },
+      "filler": [
+        0,
+        3
+      ]
+    },
+    "synthea_patient_id": "af07d7bb-0389-eef8-6515-da38840079ca"
+  },
+  "request_date": "2026-06-10",
+  "requested_service": "ldct_screening"
+}

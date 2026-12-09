@@ -1,0 +1,73 @@
+{
+  "case_id": "ldct-0028",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [],
+    "ldct_order_present": true,
+    "lung_symptoms": false,
+    "pack_years": 45.3,
+    "smoking_status": "former",
+    "smoking_status_source": "augmented",
+    "years_since_quit": 11.0
+  },
+  "labels": {
+    "L1": "MET",
+    "L2": "MET",
+    "L3": "MET",
+    "L4": "MET",
+    "L5": "MET",
+    "L6a": "MET",
+    "L6b": "MET",
+    "L6c": "MISSING",
+    "L6d": "MET"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": "The medication list was reconciled with the patient during the encounter. Reviewed screening criteria with the patient and confirmed eligibility for lung cancer screening. Shared decision-making took place with the help of a decision aid reviewed line by line. Discussed the importance of maintaining smoking abstinence since the patient quit. Vitals were reviewed and recorded by the nursing staff at the start of the visit."
+  },
+  "patient": {
+    "age": 53,
+    "sex": "M"
+  },
+  "policy_id": "ncd_210_14",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.visit",
+      "facts.pack_years",
+      "facts.years_since_quit",
+      "facts.lung_symptoms",
+      "facts.ldct_order_present",
+      "facts.smoking_status"
+    ],
+    "mutations": [
+      "L6c_missing"
+    ],
+    "note_plan": {
+      "L6a": {
+        "mode": "done",
+        "variant": 0
+      },
+      "L6b": {
+        "mode": "done",
+        "variant": 2
+      },
+      "L6c": {
+        "mode": "absent",
+        "variant": 2
+      },
+      "L6d": {
+        "mode": "done",
+        "variant": 1
+      },
+      "filler": [
+        1,
+        0
+      ]
+    },
+    "synthea_patient_id": "329429b6-f9d9-03e0-bfec-81ba64e2e48e"
+  },
+  "request_date": "2025-12-20",
+  "requested_service": "ldct_screening"
+}

@@ -1,0 +1,73 @@
+{
+  "case_id": "ldct-0005",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [],
+    "ldct_order_present": true,
+    "lung_symptoms": false,
+    "pack_years": 52.2,
+    "smoking_status": "former",
+    "smoking_status_source": "augmented",
+    "years_since_quit": 12.0
+  },
+  "labels": {
+    "L1": "MET",
+    "L2": "MET",
+    "L3": "MET",
+    "L4": "MET",
+    "L5": "MET",
+    "L6a": "MET",
+    "L6b": "MET",
+    "L6c": "MET",
+    "L6d": "NOT_MET"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": "The medication list was reconciled with the patient during the encounter. Completed an eligibility determination for lung cancer screening at the counseling visit. A shared decision-making discussion was held using a printed decision aid. Reviewed with the patient the need for annual screening adherence, the impact of comorbidities, and willingness to proceed with treatment if needed. The team plans to counsel on smoking abstinence when the patient returns. Allergies were confirmed and the problem list was updated by the clinician."
+  },
+  "patient": {
+    "age": 53,
+    "sex": "M"
+  },
+  "policy_id": "ncd_210_14",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.visit",
+      "facts.pack_years",
+      "facts.years_since_quit",
+      "facts.lung_symptoms",
+      "facts.ldct_order_present",
+      "facts.smoking_status"
+    ],
+    "mutations": [
+      "L6d_declined"
+    ],
+    "note_plan": {
+      "L6a": {
+        "mode": "done",
+        "variant": 5
+      },
+      "L6b": {
+        "mode": "done",
+        "variant": 0
+      },
+      "L6c": {
+        "mode": "done",
+        "variant": 2
+      },
+      "L6d": {
+        "mode": "planned",
+        "variant": 2
+      },
+      "filler": [
+        1,
+        2
+      ]
+    },
+    "synthea_patient_id": "4be8507d-2007-d681-6c88-3e7f9d0dc046"
+  },
+  "request_date": "2026-02-16",
+  "requested_service": "ldct_screening"
+}

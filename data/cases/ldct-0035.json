@@ -1,0 +1,73 @@
+{
+  "case_id": "ldct-0035",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [],
+    "ldct_order_present": true,
+    "lung_symptoms": false,
+    "pack_years": 51.6,
+    "smoking_status": "current",
+    "smoking_status_source": "augmented",
+    "years_since_quit": null
+  },
+  "labels": {
+    "L1": "MET",
+    "L2": "MET",
+    "L3": "MET",
+    "L4": "MET",
+    "L5": "MET",
+    "L6a": "MET",
+    "L6b": "MET",
+    "L6c": "MISSING",
+    "L6d": "MET"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": "The medication list was reconciled with the patient during the encounter. The counseling visit confirmed that the patient meets the eligibility criteria for screening. A shared decision-making discussion was held using a printed decision aid. Discussed the importance of smoking cessation and gave information on quit support options. The patient had no further questions and left in stable condition."
+  },
+  "patient": {
+    "age": 73,
+    "sex": "F"
+  },
+  "policy_id": "ncd_210_14",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.visit",
+      "facts.pack_years",
+      "facts.years_since_quit",
+      "facts.lung_symptoms",
+      "facts.ldct_order_present",
+      "facts.smoking_status"
+    ],
+    "mutations": [
+      "L6c_missing"
+    ],
+    "note_plan": {
+      "L6a": {
+        "mode": "done",
+        "variant": 3
+      },
+      "L6b": {
+        "mode": "done",
+        "variant": 0
+      },
+      "L6c": {
+        "mode": "absent",
+        "variant": 0
+      },
+      "L6d": {
+        "mode": "done",
+        "variant": 2
+      },
+      "filler": [
+        1,
+        5
+      ]
+    },
+    "synthea_patient_id": "34de9eb8-9d37-215e-3c2f-4aa447e6d3f5"
+  },
+  "request_date": "2026-09-07",
+  "requested_service": "ldct_screening"
+}

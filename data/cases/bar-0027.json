@@ -1,0 +1,77 @@
+{
+  "case_id": "bar-0027",
+  "facts": {
+    "bmi": 35.0,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Received higher education (finding)",
+      "Transport problem (finding)",
+      "Lack of access to transportation (finding)",
+      "Chronic sinusitis (disorder)",
+      "Body mass index 30+ - obesity (finding)",
+      "Essential hypertension (disorder)",
+      "Diabetes mellitus type 2 (disorder)",
+      "Hyperglycemia (disorder)",
+      "Hypertriglyceridemia (disorder)",
+      "Metabolic syndrome X (disorder)",
+      "Anemia (disorder)",
+      "Neuropathy due to type 2 diabetes mellitus (disorder)",
+      "Ischemic heart disease (disorder)",
+      "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "Loss of teeth (disorder)",
+      "Nonproliferative diabetic retinopathy due to type II diabetes mellitus",
+      "Chronic pain (finding)",
+      "Chronic low back pain (finding)",
+      "Chronic neck pain (finding)",
+      "Hyperlipidemia (disorder)",
+      "Acute ST segment elevation myocardial infarction (disorder)",
+      "History of myocardial infarction (situation)",
+      "Stress (finding)",
+      "Proliferative diabetic retinopathy due to type II diabetes mellitus",
+      "Medication review due (situation)",
+      "Full-time employment (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MET",
+    "B3": "MET",
+    "B4": "NOT_MET"
+  },
+  "notes": {
+    "prior_treatment": "Followed a structured medical weight-management program for several months, and the result was unsuccessful. Recent outside records were reviewed and filed in the chart for reference.",
+    "visit": null
+  },
+  "patient": {
+    "age": 84,
+    "sex": "M"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "balloon"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 5
+      },
+      "filler": [
+        4
+      ]
+    },
+    "synthea_patient_id": "90b1d632-2d1f-11a1-3cb7-753af39e498a"
+  },
+  "request_date": "2026-10-09",
+  "requested_service": "gastric_balloon"
+}

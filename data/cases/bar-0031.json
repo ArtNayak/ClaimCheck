@@ -1,0 +1,78 @@
+{
+  "case_id": "bar-0031",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [
+      "Risk activity involvement (finding)",
+      "Received higher education (finding)",
+      "Has a criminal record (finding)",
+      "Past pregnancy history of miscarriage (situation)",
+      "Body mass index 30+ - obesity (finding)",
+      "Diabetes mellitus type 2 (disorder)",
+      "Anemia (disorder)",
+      "Hyperglycemia (disorder)",
+      "Hypertriglyceridemia (disorder)",
+      "Metabolic syndrome X (disorder)",
+      "Neuropathy due to type 2 diabetes mellitus (disorder)",
+      "Osteoarthritis of knee (disorder)",
+      "Essential hypertension (disorder)",
+      "Chronic kidney disease stage 1 (disorder)",
+      "Disorder of kidney due to diabetes mellitus (disorder)",
+      "Chronic kidney disease stage 2 (disorder)",
+      "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+      "Chronic kidney disease stage 3 (disorder)",
+      "Proteinuria due to type 2 diabetes mellitus (disorder)",
+      "Loss of teeth (disorder)",
+      "Polyp of colon (disorder)",
+      "Ischemic heart disease (disorder)",
+      "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "Medication review due (situation)",
+      "Stress (finding)",
+      "Part-time employment (finding)",
+      "Limited social contact (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MISSING",
+    "B2": "MET",
+    "B3": "MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "A medically supervised diet and exercise program was finished and the patient regained the lost weight. Vitals were reviewed and recorded by the nursing staff at the start of the visit.",
+    "visit": null
+  },
+  "patient": {
+    "age": 65,
+    "sex": "F"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "bmi_missing"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 3
+      },
+      "filler": [
+        0
+      ]
+    },
+    "synthea_patient_id": "b7e2c59a-ed94-3f72-85e8-2b4809ecdb35"
+  },
+  "request_date": "2026-12-08",
+  "requested_service": "duodenal_switch"
+}

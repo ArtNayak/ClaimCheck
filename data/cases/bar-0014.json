@@ -1,0 +1,62 @@
+{
+  "case_id": "bar-0014",
+  "facts": {
+    "bmi": 35.4,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Risk activity involvement (finding)",
+      "Prediabetes (finding)",
+      "Received higher education (finding)",
+      "Anemia (disorder)",
+      "Body mass index 30+ - obesity (finding)",
+      "Sleep disorder (disorder)",
+      "Metabolic syndrome X (disorder)",
+      "Has a criminal record (finding)",
+      "Limited social contact (finding)",
+      "Medication review due (situation)",
+      "Full-time employment (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MISSING",
+    "B3": "MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "Prior physician-supervised treatment for obesity was unsuccessful, with weight regained after the program ended. Recent outside records were reviewed and filed in the chart for reference.",
+    "visit": null
+  },
+  "patient": {
+    "age": 51,
+    "sex": "M"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "comorbidity_missing"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 4
+      },
+      "filler": [
+        4
+      ]
+    },
+    "synthea_patient_id": "81b8bdbc-e213-9457-87a4-d7cc25097046"
+  },
+  "request_date": "2026-02-09",
+  "requested_service": "gastric_bypass"
+}

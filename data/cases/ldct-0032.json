@@ -1,0 +1,73 @@
+{
+  "case_id": "ldct-0032",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [],
+    "ldct_order_present": true,
+    "lung_symptoms": false,
+    "pack_years": null,
+    "smoking_status": "former",
+    "smoking_status_source": "augmented",
+    "years_since_quit": 4.0
+  },
+  "labels": {
+    "L1": "MET",
+    "L2": "MET",
+    "L3": "MISSING",
+    "L4": "MET",
+    "L5": "MET",
+    "L6a": "MET",
+    "L6b": "MET",
+    "L6c": "MET",
+    "L6d": "MET"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": "Allergies were confirmed and the problem list was updated by the clinician. Screening eligibility was checked and documented with the patient during this visit. A shared decision-making discussion was held using a printed decision aid. The visit included counseling on staying adherent to annual screening and on how comorbidities may affect later treatment. Discussed the importance of maintaining smoking abstinence since the patient quit. Recent outside records were reviewed and filed in the chart for reference."
+  },
+  "patient": {
+    "age": 50,
+    "sex": "F"
+  },
+  "policy_id": "ncd_210_14",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.visit",
+      "facts.pack_years",
+      "facts.years_since_quit",
+      "facts.lung_symptoms",
+      "facts.ldct_order_present",
+      "facts.smoking_status"
+    ],
+    "mutations": [
+      "pack_years_missing"
+    ],
+    "note_plan": {
+      "L6a": {
+        "mode": "done",
+        "variant": 4
+      },
+      "L6b": {
+        "mode": "done",
+        "variant": 0
+      },
+      "L6c": {
+        "mode": "done",
+        "variant": 4
+      },
+      "L6d": {
+        "mode": "done",
+        "variant": 1
+      },
+      "filler": [
+        2,
+        4
+      ]
+    },
+    "synthea_patient_id": "be5d6f0d-939e-4b58-0bfd-4f1394990529"
+  },
+  "request_date": "2026-10-08",
+  "requested_service": "ldct_screening"
+}

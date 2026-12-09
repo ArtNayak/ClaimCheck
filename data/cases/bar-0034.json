@@ -1,0 +1,75 @@
+{
+  "case_id": "bar-0034",
+  "facts": {
+    "bmi": 38.4,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Risk activity involvement (finding)",
+      "Educated to high school level (finding)",
+      "Body mass index 30+ - obesity (finding)",
+      "Chronic pain (finding)",
+      "Chronic intractable migraine without aura (disorder)",
+      "Impacted molars (disorder)",
+      "Ischemic heart disease (disorder)",
+      "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "History of coronary artery bypass grafting (situation)",
+      "Dependent drug abuse (disorder)",
+      "Chronic kidney disease stage 1 (disorder)",
+      "Disorder of kidney due to diabetes mellitus (disorder)",
+      "Acute non-ST segment elevation myocardial infarction (disorder)",
+      "History of myocardial infarction (situation)",
+      "Chronic kidney disease stage 2 (disorder)",
+      "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+      "Chronic kidney disease stage 3 (disorder)",
+      "Proteinuria due to type 2 diabetes mellitus (disorder)",
+      "Has a criminal record (finding)",
+      "Chronic kidney disease stage 4 (disorder)",
+      "Stress (finding)",
+      "Awaiting transplantation of kidney (situation)",
+      "Part-time employment (finding)",
+      "Social isolation (finding)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MISSING",
+    "B3": "MET",
+    "B4": "MET"
+  },
+  "notes": {
+    "prior_treatment": "Medical weight-loss treatment under physician supervision was unsuccessful and the weight was regained. The patient arrived on time and was accompanied by a family member.",
+    "visit": null
+  },
+  "patient": {
+    "age": 79,
+    "sex": "M"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "comorbidity_missing"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "done",
+        "variant": 1
+      },
+      "filler": [
+        3
+      ]
+    },
+    "synthea_patient_id": "26b5a013-ea22-d55c-0f4a-9b39272119aa"
+  },
+  "request_date": "2026-12-01",
+  "requested_service": "duodenal_switch"
+}

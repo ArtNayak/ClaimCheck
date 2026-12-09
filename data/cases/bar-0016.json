@@ -1,0 +1,69 @@
+{
+  "case_id": "bar-0016",
+  "facts": {
+    "bmi": 35.2,
+    "bmi_source": "synthea",
+    "conditions": [
+      "Loss of teeth (disorder)",
+      "Housing unsatisfactory (finding)",
+      "Received higher education (finding)",
+      "Body mass index 30+ - obesity (finding)",
+      "Essential hypertension (disorder)",
+      "Chronic kidney disease stage 1 (disorder)",
+      "Disorder of kidney due to diabetes mellitus (disorder)",
+      "Metabolic syndrome X (disorder)",
+      "Prediabetes (finding)",
+      "Dependent drug abuse (disorder)",
+      "Has a criminal record (finding)",
+      "Atrial fibrillation (disorder)",
+      "Chronic kidney disease stage 3 (disorder)",
+      "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+      "Proteinuria due to type 2 diabetes mellitus (disorder)",
+      "Unemployed (finding)",
+      "Medication review due (situation)"
+    ],
+    "ldct_order_present": null,
+    "lung_symptoms": null,
+    "pack_years": null,
+    "smoking_status": null,
+    "smoking_status_source": null,
+    "years_since_quit": null
+  },
+  "labels": {
+    "B1": "MET",
+    "B2": "MET",
+    "B3": "MISSING",
+    "B4": "NEEDS_REVIEW"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": null
+  },
+  "patient": {
+    "age": 53,
+    "sex": "M"
+  },
+  "policy_id": "ncd_100_1",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.prior_treatment"
+    ],
+    "mutations": [
+      "prior_treatment_missing",
+      "sleeve"
+    ],
+    "note_plan": {
+      "B3": {
+        "mode": "absent",
+        "variant": 4
+      },
+      "filler": [
+        2
+      ]
+    },
+    "synthea_patient_id": "2a1d1752-f631-b5cc-1803-b7d52783b36a"
+  },
+  "request_date": "2026-12-08",
+  "requested_service": "sleeve_gastrectomy"
+}

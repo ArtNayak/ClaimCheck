@@ -1,0 +1,73 @@
+{
+  "case_id": "ldct-0003",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [],
+    "ldct_order_present": false,
+    "lung_symptoms": false,
+    "pack_years": 30.9,
+    "smoking_status": "former",
+    "smoking_status_source": "augmented",
+    "years_since_quit": 5.0
+  },
+  "labels": {
+    "L1": "MET",
+    "L2": "MET",
+    "L3": "MET",
+    "L4": "MET",
+    "L5": "MISSING",
+    "L6a": "MET",
+    "L6b": "MET",
+    "L6c": "MET",
+    "L6d": "MET"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": "Recent outside records were reviewed and filed in the chart for reference. Reviewed screening criteria with the patient and confirmed eligibility for lung cancer screening. Used a patient decision aid during a shared decision-making conversation about screening. Reviewed with the patient the need for annual screening adherence, the impact of comorbidities, and willingness to proceed with treatment if needed. Reinforced the importance of remaining abstinent from cigarette smoking at this visit. The patient had no further questions and left in stable condition."
+  },
+  "patient": {
+    "age": 51,
+    "sex": "F"
+  },
+  "policy_id": "ncd_210_14",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.visit",
+      "facts.pack_years",
+      "facts.years_since_quit",
+      "facts.lung_symptoms",
+      "facts.ldct_order_present",
+      "facts.smoking_status"
+    ],
+    "mutations": [
+      "order_missing"
+    ],
+    "note_plan": {
+      "L6a": {
+        "mode": "done",
+        "variant": 0
+      },
+      "L6b": {
+        "mode": "done",
+        "variant": 4
+      },
+      "L6c": {
+        "mode": "done",
+        "variant": 2
+      },
+      "L6d": {
+        "mode": "done",
+        "variant": 2
+      },
+      "filler": [
+        4,
+        5
+      ]
+    },
+    "synthea_patient_id": "55b0292f-e17a-c28a-c1c1-c95ed63e4e23"
+  },
+  "request_date": "2025-12-16",
+  "requested_service": "ldct_screening"
+}

@@ -1,0 +1,73 @@
+{
+  "case_id": "ldct-0002",
+  "facts": {
+    "bmi": null,
+    "bmi_source": null,
+    "conditions": [],
+    "ldct_order_present": true,
+    "lung_symptoms": false,
+    "pack_years": 27.2,
+    "smoking_status": "former",
+    "smoking_status_source": "augmented",
+    "years_since_quit": 27.0
+  },
+  "labels": {
+    "L1": "MET",
+    "L2": "MET",
+    "L3": "MET",
+    "L4": "NOT_MET",
+    "L5": "MET",
+    "L6a": "MET",
+    "L6b": "MET",
+    "L6c": "MET",
+    "L6d": "MET"
+  },
+  "notes": {
+    "prior_treatment": null,
+    "visit": "The medication list was reconciled with the patient during the encounter. Eligibility for low dose CT screening was verified during today's counseling visit. Used a patient decision aid during a shared decision-making conversation about screening. Talked through annual adherence, comorbidity impact, and the patient's ability and willingness to undergo diagnosis and treatment. Counseled on the importance of staying abstinent from smoking. Allergies were confirmed and the problem list was updated by the clinician."
+  },
+  "patient": {
+    "age": 62,
+    "sex": "M"
+  },
+  "policy_id": "ncd_210_14",
+  "provenance": {
+    "augmented_fields": [
+      "requested_service",
+      "notes.visit",
+      "facts.pack_years",
+      "facts.years_since_quit",
+      "facts.lung_symptoms",
+      "facts.ldct_order_present",
+      "facts.smoking_status"
+    ],
+    "mutations": [
+      "quit_too_long"
+    ],
+    "note_plan": {
+      "L6a": {
+        "mode": "done",
+        "variant": 1
+      },
+      "L6b": {
+        "mode": "done",
+        "variant": 4
+      },
+      "L6c": {
+        "mode": "done",
+        "variant": 5
+      },
+      "L6d": {
+        "mode": "done",
+        "variant": 0
+      },
+      "filler": [
+        1,
+        2
+      ]
+    },
+    "synthea_patient_id": "a77ad126-0ccc-9bb2-76ce-2c5d84ed7928"
+  },
+  "request_date": "2026-12-03",
+  "requested_service": "ldct_screening"
+}
