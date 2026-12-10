@@ -1,0 +1,198 @@
+{
+  "run": {
+    "date": "2026-12-10",
+    "backend": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "v4",
+    "split": "dev",
+    "split_sha256": "0656ef235b91e9d2bc32a785f586d5b1246b1226b330ed7c23302eb9dea7d5a1",
+    "git_sha": "9f38135",
+    "n_cases": 20,
+    "min_score": 0.25
+  },
+  "metrics": {
+    "structured_accuracy": 1.0,
+    "note_accuracy": 1.0,
+    "false_met_rate": 0.0,
+    "false_flag_rate": 0.0,
+    "fallback_rate": 0.0,
+    "n_structured": 80,
+    "n_note": 50,
+    "schema_validity": 1.0
+  },
+  "ablation": {
+    "note_accuracy": 1.0,
+    "false_met_rate": 0.0
+  },
+  "per_requirement": {
+    "B1": {
+      "NOT_MET": {
+        "NOT_MET": 2
+      },
+      "MET": {
+        "MET": 8
+      }
+    },
+    "B2": {
+      "MET": {
+        "MET": 8
+      },
+      "MISSING": {
+        "MISSING": 2
+      }
+    },
+    "B3": {
+      "MET": {
+        "MET": 8
+      },
+      "MISSING": {
+        "MISSING": 1
+      },
+      "NOT_MET": {
+        "NOT_MET": 1
+      }
+    },
+    "B4": {
+      "MET": {
+        "MET": 8
+      },
+      "NEEDS_REVIEW": {
+        "NEEDS_REVIEW": 1
+      },
+      "NOT_MET": {
+        "NOT_MET": 1
+      }
+    },
+    "L1": {
+      "MET": {
+        "MET": 9
+      },
+      "NOT_MET": {
+        "NOT_MET": 1
+      }
+    },
+    "L2": {
+      "MET": {
+        "MET": 10
+      }
+    },
+    "L3": {
+      "MET": {
+        "MET": 10
+      }
+    },
+    "L4": {
+      "NOT_MET": {
+        "NOT_MET": 1
+      },
+      "MET": {
+        "MET": 9
+      }
+    },
+    "L5": {
+      "MET": {
+        "MET": 10
+      }
+    },
+    "L6a": {
+      "MET": {
+        "MET": 9
+      },
+      "NOT_MET": {
+        "NOT_MET": 1
+      }
+    },
+    "L6b": {
+      "MET": {
+        "MET": 8
+      },
+      "NOT_MET": {
+        "NOT_MET": 2
+      }
+    },
+    "L6c": {
+      "MET": {
+        "MET": 8
+      },
+      "MISSING": {
+        "MISSING": 1
+      },
+      "NOT_MET": {
+        "NOT_MET": 1
+      }
+    },
+    "L6d": {
+      "MET": {
+        "MET": 9
+      },
+      "NOT_MET": {
+        "NOT_MET": 1
+      }
+    }
+  },
+  "citation": {
+    "hit_rate": 1.0,
+    "per_requirement": {
+      "B1": {
+        "hit": true,
+        "top1_score": 0.376
+      },
+      "B2": {
+        "hit": true,
+        "top1_score": 0.593
+      },
+      "B3": {
+        "hit": true,
+        "top1_score": 0.609
+      },
+      "B4": {
+        "hit": true,
+        "top1_score": 0.66
+      },
+      "L1": {
+        "hit": true,
+        "top1_score": 0.552
+      },
+      "L2": {
+        "hit": true,
+        "top1_score": 0.457
+      },
+      "L3": {
+        "hit": true,
+        "top1_score": 0.684
+      },
+      "L4": {
+        "hit": true,
+        "top1_score": 0.592
+      },
+      "L5": {
+        "hit": true,
+        "top1_score": 0.833
+      },
+      "L6a": {
+        "hit": true,
+        "top1_score": 0.487
+      },
+      "L6b": {
+        "hit": true,
+        "top1_score": 0.262
+      },
+      "L6c": {
+        "hit": true,
+        "top1_score": 0.543
+      },
+      "L6d": {
+        "hit": true,
+        "top1_score": 0.558
+      }
+    }
+  },
+  "latency": {
+    "p50_ms": 2343.1,
+    "p95_ms": 21409.8
+  },
+  "gate": {
+    "passed": true,
+    "failures": []
+  }
+}
