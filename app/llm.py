@@ -147,7 +147,8 @@ class OllamaBackend:
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 GEMINI_RETRIES = 4
-GEMINI_WAIT_S = 15  # free tier is rate limited per minute; 429 means wait, never a charge
+GEMINI_WAIT_S = 15  # 429 = per-minute quota, 5xx = model busy: wait and retry, never a charge
+GEMINI_RETRY_STATUS = {429, 500, 503}
 
 
 class GeminiBackend:
@@ -172,7 +173,7 @@ class GeminiBackend:
                 headers={"x-goog-api-key": self.api_key},
                 timeout=c.timeout_s,
             )
-            if resp.status_code != 429 or attempt == GEMINI_RETRIES:
+            if resp.status_code not in GEMINI_RETRY_STATUS or attempt == GEMINI_RETRIES:
                 break
             time.sleep(GEMINI_WAIT_S)
         resp.raise_for_status()
@@ -252,7 +253,8 @@ def check_notes(
     try:
         raw = backend.complete(SYSTEM_PROMPT, user, note, ids)
     except Exception as exc:  # any transport or shape error must fall back, never crash the case
-        log.warning("note backend failed: %s", type(exc).__name__)
+        status = getattr(getattr(exc, "response", None), "status_code", None)
+        log.warning("note backend failed: %s status=%s", type(exc).__name__, status)
         return [_fallback(i, "backend_error") for i in ids]
     out = validate_response(raw, note, ids, cfg.min_quote_chars)
     return [out[i] for i in ids]

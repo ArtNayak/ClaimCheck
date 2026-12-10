@@ -239,6 +239,16 @@ def test_gemini_retries_429_then_succeeds(monkeypatch, cfg) -> None:
     assert seen["calls"] == 3
 
 
+def test_gemini_retries_503_but_not_400(monkeypatch, cfg) -> None:
+    seen = _gemini_post(monkeypatch, [503, 200])
+    assert GeminiBackend(cfg.llm, "k").complete("s", "u", "n", []) == "{}"
+    assert seen["calls"] == 2
+    seen = _gemini_post(monkeypatch, [400])
+    with pytest.raises(httpx.HTTPStatusError):
+        GeminiBackend(cfg.llm, "k").complete("s", "u", "n", [])
+    assert seen["calls"] == 1  # a bad request will not get better by waiting
+
+
 def test_gemini_gives_up_on_persistent_429_and_check_notes_falls_back(monkeypatch, cfg) -> None:
     seen = _gemini_post(monkeypatch, [429])
     with pytest.raises(httpx.HTTPStatusError):
