@@ -2,6 +2,7 @@ llm:
   default_backend: rules          # LLM_BACKEND env overrides
   ollama_url: http://localhost:11434
   model: qwen2.5:3b
+  gemini_model: gemini-3.1-flash-lite   # free-tier model; GEMINI_API_KEY env, key project must have no billing (ADR-024)
   temperature: 0
   seed: 42
   num_ctx: 4096

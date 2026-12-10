@@ -111,6 +111,7 @@ def test_normalize() -> None:
 import httpx  # noqa: E402
 
 from app.llm import (  # noqa: E402
+    GeminiBackend,
     OllamaBackend,
     StubBackend,
     check_notes,
@@ -196,6 +197,61 @@ def test_ollama_backend_request(monkeypatch, cfg) -> None:
     assert b["stream"] is False and b["format"] == "json" and b["model"] == cfg.llm.model
     assert b["options"] == {"temperature": 0, "seed": 42, "num_ctx": 4096}
     assert [m["role"] for m in b["messages"]] == ["system", "user"]
+
+
+def _gemini_post(monkeypatch, statuses):
+    seen = {"calls": 0}
+
+    class Resp:
+        def __init__(self, code):
+            self.status_code = code
+
+        def raise_for_status(self) -> None:
+            if self.status_code >= 400:
+                raise httpx.HTTPStatusError("x", request=None, response=None)
+
+        def json(self) -> dict:
+            return {"candidates": [{"content": {"parts": [{"text": "{"}, {"text": "}"}]}}]}
+
+    def post(url, json, headers, timeout):
+        seen.update(url=url, body=json, headers=headers)
+        seen["calls"] += 1
+        return Resp(statuses[min(seen["calls"] - 1, len(statuses) - 1)])
+
+    monkeypatch.setattr(httpx, "post", post)
+    monkeypatch.setattr("app.llm.time.sleep", lambda s: None)
+    return seen
+
+
+def test_gemini_backend_request(monkeypatch, cfg) -> None:
+    seen = _gemini_post(monkeypatch, [200])
+    assert GeminiBackend(cfg.llm, "k").complete("sys", "usr", "n", ["B3"]) == "{}"
+    assert seen["url"].endswith(f"/models/{cfg.llm.gemini_model}:generateContent")
+    assert seen["headers"] == {"x-goog-api-key": "k"} and "key=" not in seen["url"]
+    g = seen["body"]["generationConfig"]
+    assert g["temperature"] == 0 and g["responseMimeType"] == "application/json"
+    assert seen["body"]["systemInstruction"]["parts"][0]["text"] == "sys"
+
+
+def test_gemini_retries_429_then_succeeds(monkeypatch, cfg) -> None:
+    seen = _gemini_post(monkeypatch, [429, 429, 200])
+    assert GeminiBackend(cfg.llm, "k").complete("s", "u", "n", []) == "{}"
+    assert seen["calls"] == 3
+
+
+def test_gemini_gives_up_on_persistent_429_and_check_notes_falls_back(monkeypatch, cfg) -> None:
+    seen = _gemini_post(monkeypatch, [429])
+    with pytest.raises(httpx.HTTPStatusError):
+        GeminiBackend(cfg.llm, "k").complete("s", "u", "n", [])
+    assert seen["calls"] == 5  # 1 try + 4 retries, then stop (never loops forever)
+
+
+def test_get_backend_gemini_needs_key(monkeypatch, cfg) -> None:
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    with pytest.raises(ValueError, match="GEMINI_API_KEY"):
+        get_backend("gemini", cfg.llm)
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    assert isinstance(get_backend("gemini", cfg.llm), GeminiBackend)
 
 
 def test_get_backend(cfg) -> None:

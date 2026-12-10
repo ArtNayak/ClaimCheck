@@ -30,9 +30,10 @@ class _Strict(BaseModel):
 
 # --- config models ---
 class LLMConfig(_Strict):
-    default_backend: Literal["ollama", "rules", "stub"]
+    default_backend: Literal["ollama", "gemini", "rules", "stub"]
     ollama_url: str
     model: str
+    gemini_model: str
     temperature: float
     seed: int
     num_ctx: int

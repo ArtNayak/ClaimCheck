@@ -18,6 +18,8 @@ from app.llm import PROMPT_VERSION, check_notes, get_backend
 from app.retrieval import Retriever
 from app.schemas import Report, Requirements, load_config, load_requirements
 
+LLM_BACKENDS = ("ollama", "gemini")
+
 
 def _rate(num: int, den: int) -> float | None:
     return num / den if den else None
@@ -122,7 +124,7 @@ def time_calls(cfg, reqs: Requirements, n: int) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--backend", choices=["rules", "ollama", "stub"], required=True)
+    ap.add_argument("--backend", choices=["rules", "ollama", "gemini", "stub"], required=True)
     ap.add_argument("--split", choices=["dev", "test", "all"], default="dev")
     ap.add_argument("--gate", action="store_true")
     ap.add_argument("--limit", type=int)
@@ -188,8 +190,8 @@ def main(argv: list[str] | None = None) -> int:
         "run": {
             "date": datetime.date.today().isoformat(),
             "backend": a.backend,
-            "model": cfg.llm.model if a.backend == "ollama" else None,
-            "prompt_version": PROMPT_VERSION if a.backend == "ollama" else None,
+            "model": {"ollama": cfg.llm.model, "gemini": cfg.llm.gemini_model}.get(a.backend),
+            "prompt_version": PROMPT_VERSION if a.backend in LLM_BACKENDS else None,
             "split": a.split,
             "split_sha256": sha,
             "git_sha": _git_sha(),
@@ -197,7 +199,7 @@ def main(argv: list[str] | None = None) -> int:
             "min_score": cfg.retrieval.min_score,
         },
         "metrics": {**scored["metrics"], "schema_validity": schema_validity},
-        "ablation": scored["ablation"] if a.backend == "ollama" else None,
+        "ablation": scored["ablation"] if a.backend in LLM_BACKENDS else None,
         "per_requirement": scored["per_requirement"],
         "citation": citation,
         "latency": {

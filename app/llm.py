@@ -1,6 +1,8 @@
 import json
 import logging
+import os
 import re
+import time
 import unicodedata
 from dataclasses import dataclass
 from typing import Literal
@@ -143,6 +145,41 @@ class OllamaBackend:
         return resp.json()["message"]["content"]
 
 
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+GEMINI_RETRIES = 4
+GEMINI_WAIT_S = 15  # free tier is rate limited per minute; 429 means wait, never a charge
+
+
+class GeminiBackend:
+    def __init__(self, cfg: LLMConfig, api_key: str) -> None:
+        self.cfg, self.api_key = cfg, api_key
+
+    def complete(self, system: str, user: str, note: str, expected_ids: list[str]) -> str:
+        c = self.cfg
+        body = {
+            "systemInstruction": {"parts": [{"text": system}]},
+            "contents": [{"role": "user", "parts": [{"text": user}]}],
+            "generationConfig": {
+                "temperature": c.temperature,
+                "seed": c.seed,
+                "responseMimeType": "application/json",
+            },
+        }
+        for attempt in range(GEMINI_RETRIES + 1):
+            resp = httpx.post(
+                GEMINI_URL.format(model=c.gemini_model),
+                json=body,
+                headers={"x-goog-api-key": self.api_key},
+                timeout=c.timeout_s,
+            )
+            if resp.status_code != 429 or attempt == GEMINI_RETRIES:
+                break
+            time.sleep(GEMINI_WAIT_S)
+        resp.raise_for_status()
+        parts = resp.json()["candidates"][0]["content"]["parts"]
+        return "".join(p.get("text", "") for p in parts)
+
+
 class StubBackend:
     def __init__(self, response: str | None = None) -> None:
         self.response = response
@@ -161,11 +198,15 @@ class StubBackend:
         )
 
 
-def get_backend(name: str, cfg: LLMConfig) -> OllamaBackend | StubBackend | None:
+def get_backend(name: str, cfg: LLMConfig) -> OllamaBackend | GeminiBackend | StubBackend | None:
     if name == "rules":
         return None
     if name == "ollama":
         return OllamaBackend(cfg)
+    if name == "gemini":
+        if not (key := os.environ.get("GEMINI_API_KEY")):
+            raise ValueError("GEMINI_API_KEY is not set")
+        return GeminiBackend(cfg, key)
     if name == "stub":
         return StubBackend()
     raise ValueError(f"unknown LLM backend: {name!r}")
@@ -194,7 +235,7 @@ def check_notes(
     reqs: list[RequirementSpec],
     note_field: str,
     backend_name: str,
-    backend: OllamaBackend | StubBackend | None,
+    backend: OllamaBackend | GeminiBackend | StubBackend | None,
     cfg: LLMConfig,
 ) -> list[NoteOutcome]:
     note = getattr(packet.notes, note_field)
