@@ -131,6 +131,4 @@ Test split, 60 cases (240 structured and 150 note-based requirement results). Fi
 
 Synthea is Apache-2.0. Policy text is narrative from CMS NCD pages (retrieval date and version in each file header); no CPT or HCPCS codes or descriptors are included.
 
-## How it was built
 
-Built in phases with Claude Code as an AI assistant, following written design docs and a test-first workflow. The author directed the design and reviewed the results; the AI wrote much of the code and tests. All numbers above come from the committed files in `results/`.
