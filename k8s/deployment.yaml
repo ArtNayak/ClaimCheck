@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: claimcheck
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: claimcheck
+  template:
+    metadata:
+      labels:
+        app: claimcheck
+    spec:
+      containers:
+        - name: claimcheck
+          image: ghcr.io/artnayak/claimcheck:latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: claimcheck
+          env:
+            # created out of band: kubectl create secret generic claimcheck-keys --from-literal=api-keys=name:key
+            - name: CLAIMCHECK_API_KEYS
+              valueFrom:
+                secretKeyRef:
+                  name: claimcheck-keys
+                  key: api-keys
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+            initialDelaySeconds: 20
+          livenessProbe:
+            httpGet: {path: /health, port: 8000}
+            initialDelaySeconds: 20
+          resources:
+            requests: {cpu: 500m, memory: 1536Mi}
